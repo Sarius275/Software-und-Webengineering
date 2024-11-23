@@ -1,10 +1,38 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <title>Fragen Ansicht</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="navbar">
+    <div class="logo">Quizzer</div>
+    <div class="menu">
+        <a href="#">Meine Fragenkataloge</a>
+        <a href="#">Meine Fragen</a>
+        <a href="#">Login</a>
+    </div>
+    <div class="menu-icon">
+        ☰
+    </div>
+</div>
 
+<div class="container">
+    <textarea class="question-input" placeholder="Textfeld für Frage"></textarea>
+
+    <div class="answers">
+        <input type="text" placeholder="Antwort A" class="answer-box">
+        <input type="text" placeholder="Antwort B" class="answer-box">
+        <input type="text" placeholder="Antwort C" class="answer-box">
+        <input type="text" placeholder="Antwort D" class="answer-box">
+    </div>
+
+    <div class="controls">
+        <button class="mark-correct-btn">richtige Frage markieren</button>
+        <button class="save-btn">Speichern</button>
+    </div>
+</div>
 </body>
 </html>
