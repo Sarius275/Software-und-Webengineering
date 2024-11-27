@@ -80,6 +80,24 @@ body {
   padding: 20px 0;
   box-shadow: none;
 }
+
+/* Simon */
+.login-container {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 30px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+}
+
+/* Simon */
+.login-container h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
 /* alder */
 .question-input {
   width: 100%;
@@ -184,24 +202,6 @@ body {
 /* Simon */
 .register-btn:hover {
   background-color: #FF7B00;
-}
-
-
-/* Simon */
-.login-container {
-  text-align: center;
-  background-color: rgba(255, 255, 255, 0.1);
-  padding: 30px 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  width: 90%;
-  max-width: 400px;
-}
-
-/* Simon */
-.login-container h1 {
-  font-size: 28px;
-  margin-bottom: 20px;
 }
 
 /* Simon */
