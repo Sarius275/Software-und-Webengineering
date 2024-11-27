@@ -3,7 +3,7 @@
   color: white;
   background-color: #32CD32;
 }
-
+/* alder */
 body {
   font-family:'Space Mono', monospace;
   margin: 0;
@@ -12,7 +12,7 @@ body {
   flex-direction: column;
   align-items: center;
 }
-
+/* alder */
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -22,14 +22,14 @@ body {
   padding: 10px 20px;
   border-bottom: 1px solid black;
 }
-
+/* alder */
 .navbar a {
   color: #4fff33;
   text-decoration: none;
   background-color: #32A9CD;
 
 }
-
+/* alder */
 .logo {
   font-size: 30px;
   font-weight: bold;
@@ -80,7 +80,7 @@ body {
   padding: 20px 0;
   box-shadow: none;
 }
-
+/* alder */
 .question-input {
   width: 100%;
   height: 60px;
@@ -88,14 +88,14 @@ body {
   padding: 10px;
   font-size: 16px;
 }
-
+/* alder */
 .answers {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
   margin-bottom: 20px;
 }
-
+/* alder */
 .answer-box {
   padding: 10px;
   font-size: 16px;
@@ -103,7 +103,7 @@ body {
   width: 100%;
   box-sizing: border-box;
 }
-
+/* alder */
 .controls {
   display: flex;
   justify-content: space-between;
