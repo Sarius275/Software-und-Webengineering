@@ -1,16 +1,33 @@
 <!-- Erik -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <title>Quiz Spielende</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="navbar">
-    <a href="C:\Users\elstn\WebstormProjects\quizzer\public/Startseite.html">Quizzer</a>
-    <a href="C:\Users\elstn\WebstormProjects\quizzer\public/Meine_Fragenkataloge.html">Quizzer</a>
-    <a href="C:\Users\elstn\WebstormProjects\quizzer\public/Meine_Fragen.html">Repository</a>
-    <a href="https://gitlab.com/pages/">Other Examples</a>
+    <div class="logo">
+        <a href="Startseite.html">Quizzer</a>
+    </div>
+    <div class="menu"><a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
+        <a href="Meine_Fragen.html">Meine Fragen</a>
+        <a href="Login.html">Login</a></div>
+    <div class="menu-icon menu">
+        ☰
+    </div>
+</div>
+
+<div class ="container">
+    <b>Herzlichen Glückwunsch!</b><br>
+    Sie haben das Spiel erfolgreicht beendet!
+    Hier würden später ein kurzes bisschen Statistik über den Ausgang des Spieles stehen
+</div>
+
+<div class="Katalog-actions">
+    <button type="submit" class="bckTMnMnu" onclick="window.location.href='Startseite.html'">Return to Main Menu</button>
+    <button type="button" class="rply" onclick="window.location.href='Quiz_Suche.html'">Anderes Quiz Wählen</button>
 </div>
 </body>
 </html>
