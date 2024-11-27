@@ -1,4 +1,4 @@
-<!-- Alder bakeer -->
+<!-- Alder Bakeer -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -20,17 +20,25 @@
 </div>
 
 <div class="container">
-    <textarea class="question-input" placeholder="Textfeld für Frage"></textarea>
+    <label for ="question">Frage:</label>
+    <textarea id="question" class="question-input" placeholder="Textfeld für Frage"></textarea>
 
     <div class="answers">
-        <input type="text" placeholder="Antwort A" class="answer-box">
-        <input type="text" placeholder="Antwort B" class="answer-box">
-        <input type="text" placeholder="Antwort C" class="answer-box">
-        <input type="text" placeholder="Antwort D" class="answer-box">
+        <label for="answer-a"> A:</label>
+        <input type="text" id="answer-a" placeholder="Antwort A" class="answer-box">
+
+        <label for="answer-b"> B:</label>
+        <input type="text" id="answer-b" placeholder="Antwort B" class="answer-box">
+
+        <label for="answer-c"> C:</label>
+        <input type="text" id="answer-c" placeholder="Antwort C" class="answer-box">
+
+        <label for="answer-d"> D:</label>
+        <input type="text" id="answer-d" placeholder="Antwort D" class="answer-box">
     </div>
 
     <div class="controls">
-        <button class="mark-correct-btn">richtige Frage markieren</button>
+        <button class="mark-correct-btn">richtige markieren</button>
         <button class="save-btn">Speichern</button>
     </div>
 </div>
