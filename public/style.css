@@ -1,8 +1,9 @@
-
+/* Simon */
 * {
   color: white;
   background-color: #228B22;
 }
+
 /* alder */
 body {
   font-family:'Space Mono', monospace;
@@ -263,10 +264,12 @@ body {
   text-decoration: underline;
 }
 
+/* Erik */
 .Katalog-actions {
   display: flex;
 }
 
+/* Erik */
 .bgnPlaybtn, .addQstnbtn, .bckTMnMnu, .rply {
     width: 100%;
       padding: 15px 60px;
