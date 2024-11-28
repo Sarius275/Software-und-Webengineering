@@ -282,3 +282,43 @@ body {
       margin: 10px 0;
 
 }
+
+/* Omar */
+/* Allgemeine Button-Styling */
+button {
+  padding: 10px 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: white;
+  background-color: #2891B2;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.save-btn {
+  background-color: gray;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: darkgray; /*bei Hover */
+}
+
+
+/* Omar */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+}
+
+ul li:hover {
+  background-color: rgba(50, 169, 205, 0.1);
+}
