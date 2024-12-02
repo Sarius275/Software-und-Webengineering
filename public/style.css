@@ -16,7 +16,7 @@ body {
 /* alder */
 .navbar {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: center;
   width: 100%;
   background-color: #32A9CD;
@@ -54,10 +54,34 @@ body {
 }
 
 .menu-icon {
-  background-color: #32A9CD;
-  font-size: 24px;
+  position: relative;
+  display: inline-block;
+  background-color: #228B22;
+  font-size: 18px;
   cursor: pointer;
 }
+
+.menu-icon-content {
+  display: none;
+  position: absolute;
+  background-color: #32A9CD;
+  min-width: fit-content;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transform: translateY(-3px);
+}
+
+.menu-icon:hover .menu-icon-content {
+  display: block;
+}
+
+.menu-icon-content a {
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  display: block;
+}
+
+/* Simon Ende */
 
 .container {
   width: 80%;
