@@ -1,18 +1,20 @@
-<!-- Alder -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Quiz Suche</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz suchen</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Navbar -->
 <div class="navbar">
-    <div class="logo">
-        <a href="Startseite.html">Quizzer</a>
+    <div class="logo">Quizzer</div>
+    <div class="menu">
+        <a href="#">Meine Fragenkataloge</a>
+        <a href="#">Meine Fragen</a>
+        <a href="#">Login</a>
     </div>
-    <div class="menu"><a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a></div>
     <div class="menu-icon">
         <button class="button">☰</button>
         <div class="menu-icon-content">
@@ -21,6 +23,22 @@
         </div>
     </div>
 </div>
-    <h1>Moin</h1>
+
+<!-- Main Section -->
+<main class="container">
+    <div class="question-input">
+        <label for="search-bar">Search:</label>
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <input type="text" id="search-bar" placeholder="Search..." style="flex: 1; padding: 10px;">
+            <button class="mark-correct-btn">Filtern</button>
+        </div>
+    </div>
+
+    <div class="answers" style="margin-top: 20px;">
+        <div style="text-align: center; border: 1px solid black; padding: 15px; font-style: normal;">
+            Vorschläge an Fragenkatalogen bzw. Suchergebnisse
+        </div>
+    </div>
+</main>
 </body>
 </html>
