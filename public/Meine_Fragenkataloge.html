@@ -14,25 +14,38 @@
         <a href="Meine_Fragen.html">Meine Fragen</a>
         <a href="Login.html">Login</a>
     </div>
-    <div class="menu-icon menu">☰</div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a href="Profil_Ansicht.html">Mein Profil</a>
+            <a href="Statistik.html">Statistiken</a>
+        </div>
+    </div>
 </div>
 
 <div class="containerAlt2">
     <h1>Meine Fragenkataloge</h1>
+    <div class="search-filter-container">
+        <div class="search-bar">
+            <label for="search">🔍</label>
+            <input type="text" id="search" placeholder="Suchen...">
+        </div>
+        <button class="filter-btn">Filtern</button>
+    </div>
     <div class="container">
         <ul>
             <li>
                 <b>Allgemeinwissen</b>
-                <button class="save-btn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Ansehen</button> <!-- führt beim Klicken eine Aktion aus -->
+                <button class="save-btn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Ansehen</button>
             </li>
             <li>
                 <b>Mathematik</b>
                 <button class="save-btn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Ansehen</button>
             </li>
-            <!-- Weitere Kataloge -->
         </ul>
         <button class="startbtn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Neuen Katalog erstellen</button>
     </div>
 </div>
+<script src="script.js"></script>
 </body>
 </html>

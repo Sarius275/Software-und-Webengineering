@@ -3,6 +3,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meine Fragen</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -14,27 +15,44 @@
         <a href="Meine_Fragen.html">Meine Fragen</a>
         <a href="Login.html">Login</a>
     </div>
-    <div class="menu-icon menu">☰</div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a href="Profil_Ansicht.html">Mein Profil</a>
+            <a href="Statistik.html">Statistiken</a>
+        </div>
+    </div>
 </div>
 
 <div class="containerAlt2">
     <h1>Meine Fragen</h1>
+    <div class="search-filter-container">
+        <div class="search-bar">
+            <label for="search">🔍</label>
+            <input type="text" id="search" placeholder="Suchen...">
+        </div>
+        <button class="filter-btn">Filtern</button>
+    </div>
     <div class="container">
         <b>Hier sind deine erstellten Fragen:</b>
-        <ul> <!-- ungeordnete Liste -->
+        <ul>
             <li>
                 Frage 1: <em>Was ist die Hauptstadt von Deutschland?</em>
-                <button class="save-btn">Bearbeiten</button>
-                <button class="save-btn">Löschen</button>
+                <div>
+                    <button class="save-btn">Bearbeiten</button>
+                    <button class="save-btn">Löschen</button>
+                </div>
             </li>
             <li>
                 Frage 2: <em>2 + 2 = ?</em>
-                <button class="save-btn">Bearbeiten</button>
-                <button class="save-btn">Löschen</button>
+                <div>
+                    <button class="save-btn">Bearbeiten</button>
+                    <button class="save-btn">Löschen</button>
+                </div>
             </li>
-            <!-- Weitere Fragen -->
         </ul>
     </div>
 </div>
+<script src="script.js"></script>
 </body>
 </html>
