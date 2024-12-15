@@ -1,0 +1,42 @@
+<!-- Simon-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="generator" content="GitLab Pages">
+    <title>Login</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="menu">
+        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
+        <a href="Meine_Fragen.html">Meine Fragen</a>
+        <a href="Login.html">Login</a>
+    </div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a href="Profil_Ansicht.html">Mein Profil</a>
+            <a href="Statistik.html">Statistiken</a>
+        </div>
+    </div>
+</div>
+<div class="login-container">
+    <h1>Willkommen bei Quizzer</h1>
+    <form class="login-form">
+        <label>
+            <input type="text" name="username" placeholder="Benutzername" required>
+        </label>
+        <label>
+            <input type="password" name="password" placeholder="Passwort" required>
+        </label>
+        <div class="login-actions">
+            <button type="submit" class="login-btn">Anmelden</button>
+            <button type="button" class="register-btn" onclick="window.location.href='Registrieren.html'">Neu registrieren</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragen Ansicht</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="menu">
+        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
+        <a href="Meine_Fragen.html">Meine Fragen</a>
+        <a href="Login.html">Login</a>
+    </div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a href="Profil_Ansicht.html">Mein Profil</a>
+            <a href="Statistik.html">Statistiken</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <label for="question">Frage:</label>
+    <textarea id="question" class="question-input" placeholder="Textfeld für Frage"></textarea>
+
+    <div class="answers">
+        <div class="answer-item">
+            <input type="radio" id="correct-a" name="correct-answer" value="A" checked>
+            <label for="correct-a">Richtige Antwort</label>
+            <label for="answer-a"> A:</label>
+            <input type="text" id="answer-a" placeholder="Antwort A" class="answer-box">
+        </div>
+
+        <div class="answer-item">
+            <label for="answer-b"> B:</label>
+            <input type="text" id="answer-b" placeholder="Antwort B" class="answer-box">
+        </div>
+
+        <div class="answer-item">
+            <label for="answer-c"> C:</label>
+            <input type="text" id="answer-c" placeholder="Antwort C" class="answer-box">
+        </div>
+
+        <div class="answer-item">
+            <label for="answer-d"> D:</label>
+            <input type="text" id="answer-d" placeholder="Antwort D" class="answer-box">
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="save-btn">Speichern</button>
+    </div>
+</div>
+</body>
+</html>
