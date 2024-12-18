@@ -1,7 +1,7 @@
 import org.springframework.boot.SpringApplication;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
-        SpringApplication.run(main.class, args);
+        SpringApplication.run(Main.class, args);
     }
 }
