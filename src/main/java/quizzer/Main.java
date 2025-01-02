@@ -1,3 +1,5 @@
+package quizzer;
+
 import org.springframework.boot.SpringApplication;
 
 public class Main {

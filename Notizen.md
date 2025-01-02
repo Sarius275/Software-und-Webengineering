@@ -3,6 +3,6 @@
 Ausgestaltung der Vorschläge an sich stylen also, wie sie genau angezeigt werden 
 Erste Antwort immer die richtige -> Antworten randomizen
 Profil Seite mit Name des Accounts, Profilbild, nachsehen bei den Anforderungen
-Statistik Seite fehlt
+quizzer.Statistik Seite fehlt
 Wenn wir mit Spring arbeiten eine Domäne festlegen möglichst alle Style Sachen in css und wiederverwenden
 Markieren wer was macht

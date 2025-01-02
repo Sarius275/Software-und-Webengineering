@@ -5,28 +5,28 @@
     <meta charset="utf-8">
     <meta name="generator" content="GitLab Pages">
     <title>Startseite</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
 
 <div class="container containerAlt">
-    <button class="startbtn" onclick="window.location.href='Quiz_Suche.html'">Singleplayer</button>
-    <button class="startbtn" onclick="window.location.href='Multiplayer.html'">Multiplayer</button>
+    <button class="startbtn" onclick="window.location.href='/singleplayer'">Singleplayer</button>
+    <button class="startbtn" onclick="window.location.href='/multiplayer'">Multiplayer</button>
     <button class="startbtn beenden" onclick="window.close()">Beenden</button>
 </div>
 </body>
