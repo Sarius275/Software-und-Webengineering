@@ -1,3 +1,5 @@
+package quizzer;
+
 public class Quiz {
     private Fragenkatalog fragenkatalog;
     private int punkte;

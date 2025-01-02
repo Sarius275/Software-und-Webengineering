@@ -1,3 +1,5 @@
+package quizzer;
+
 public class Frage {
     private int id;
     private String frage;

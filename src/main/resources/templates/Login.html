@@ -5,27 +5,28 @@
     <meta charset="utf-8">
     <meta name="generator" content="GitLab Pages">
     <title>Login</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
+
 <div class="login-container">
     <h1>Willkommen bei Quizzer</h1>
-    <form class="login-form">
+    <form class="login-form" th:action="@{/login}" method="post">
         <label>
             <input type="text" name="username" placeholder="Benutzername" required>
         </label>
@@ -34,9 +35,13 @@
         </label>
         <div class="login-actions">
             <button type="submit" class="login-btn">Anmelden</button>
-            <button type="button" class="register-btn" onclick="window.location.href='Registrieren.html'">Neu registrieren</button>
         </div>
     </form>
+    <form th:action="@{/registrieren}" method="get">
+        <button type="submit" class="register-btn">Neu registrieren</button>
+    </form>
 </div>
+
+
 </body>
 </html>
