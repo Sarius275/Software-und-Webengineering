@@ -14,8 +14,6 @@ public class QuizSucheController {
     @GetMapping("/quiz-suche")
     public String quizSuchePage(@RequestParam(value = "search", required = false) String search, Model model) {
         List<String> kataloge = new ArrayList<>();
-
-        // Example Data - Replace with service call
         kataloge.add("Mathematik Grundlagen");
         kataloge.add("Biologie Fragen");
         kataloge.add("Geschichte Tests");

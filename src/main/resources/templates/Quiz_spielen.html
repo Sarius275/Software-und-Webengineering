@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <title>quizspielen</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/Startseite.html}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
@@ -29,15 +29,13 @@
     </div>
 
     <div style="margin-bottom: 20px;">
-        <textarea placeholder="Textfeld für quizzer.Frage" class="question-input"
+        <label for="question-input" class="textarea-label" style="display: block; margin-bottom: 5px;">Frage:</label>
+        <textarea id="question-input" th:text="${question}" class="question-input"
                   style="width: 100%; height: 80px; font-size: 18px; padding: 10px; border: 1px solid black; box-sizing: border-box;"></textarea>
     </div>
 
     <div class="answers" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <button class="answer-box">Antwort A</button>
-        <button class="answer-box">Antwort B</button>
-        <button class="answer-box">Antwort C</button>
-        <button class="answer-box">Antwort D</button>
+        <button th:each="answer : ${answers}" class="answer-box" th:text="${answer}"></button>
     </div>
 </main>
 </body>
