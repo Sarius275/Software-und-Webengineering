@@ -8,6 +8,6 @@ public class Fragenkatalog_AnsichtController {
 
     @GetMapping("/fragenkatalog-ansicht")
     public String fragenkatalogAnsicht() {
-        return "fragenkatalog-ansicht";
+        return "Fragenkatalog_Ansicht";
     }
 }
