@@ -1,24 +1,23 @@
-<!-- Omar -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <title>Meine Fragenkataloge</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/startseite}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
@@ -36,14 +35,14 @@
         <ul>
             <li>
                 <b>Allgemeinwissen</b>
-                <button class="save-btn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Ansehen</button>
+                <button class="save-btn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Ansehen</button>
             </li>
             <li>
                 <b>Mathematik</b>
-                <button class="save-btn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Ansehen</button>
+                <button class="save-btn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Ansehen</button>
             </li>
         </ul>
-        <button class="startbtn" onclick="window.location.href='Fragenkatalog_Ansicht.html'">Neuen Katalog erstellen</button>
+        <button class="startbtn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Neuen Katalog erstellen</button>
     </div>
 </div>
 <script src="script.js"></script>
