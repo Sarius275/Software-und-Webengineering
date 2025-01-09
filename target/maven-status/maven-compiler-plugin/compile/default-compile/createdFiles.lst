@@ -6,7 +6,6 @@ quizzer\FragenkatalogService.class
 quizzer\LoginController.class
 quizzer\MultiplayerController.class
 quizzer\RegistrierenController.class
-quizzer\QuizSucheController.class
 quizzer\Statistik.class
 quizzer\Fragenkatalog_AnsichtController.class
 quizzer\Quiz_SpielendeController.class
@@ -15,7 +14,6 @@ quizzer\Application.class
 quizzer\Frage.class
 quizzer\FragenAnsichtController.class
 quizzer\FragenService.class
-quizzer\Benutzer.class
 quizzer\AngemeldeterBenutzer.class
 quizzer\MeineFragenController.class
 quizzer\Fragenkatalog.class
