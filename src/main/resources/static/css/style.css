@@ -375,3 +375,11 @@ ul li div {
 .filter-btn:hover {
     background-color: gray;
 }
+/* alder */
+.textarea-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2891B2; /* Matches the theme */
+    margin-bottom: 5px;
+    display: block;
+}

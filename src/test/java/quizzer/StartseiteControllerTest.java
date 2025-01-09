@@ -26,3 +26,4 @@ public class StartseiteControllerTest {
                 .andExpect(content().string(equalTo("Greetings from Spring Boot!")));
     }
 }
+
