@@ -11,7 +11,7 @@ import java.util.List;
 @Controller
 public class QuizSucheController {
 
-    @GetMapping("/quiz-suche")
+    @GetMapping("/quiz_suche")
     public String quizSuchePage(@RequestParam(value = "search", required = false) String search, Model model) {
         List<String> kataloge = new ArrayList<>();
         kataloge.add("Mathematik Grundlagen");
