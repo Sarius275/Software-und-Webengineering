@@ -1,12 +1,11 @@
-package quizzer;
-
-import org.springframework.beans.factory.annotation.Autowired;
+package Interfaces;
 
 public interface BenutzerService {
-    BenutzerRepository repo;
+/*    BenutzerRepository repo;
 
     @Autowired
     public Benutzer(BenutzerRepository repo) {
         repo.save(repo);
     }
+    */
 }

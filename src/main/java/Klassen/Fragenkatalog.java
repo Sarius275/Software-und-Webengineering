@@ -1,4 +1,4 @@
-package quizzer;
+package Klassen;
 
 import java.util.List;
 

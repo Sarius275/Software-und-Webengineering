@@ -1,4 +1,4 @@
-package quizzer;
+package Klassen;
 
 public class Quiz {
     private Fragenkatalog fragenkatalog;

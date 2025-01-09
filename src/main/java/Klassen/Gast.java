@@ -1,4 +1,4 @@
-package quizzer;
+package Klassen;
 
 public class Gast extends Benutzer {
 }

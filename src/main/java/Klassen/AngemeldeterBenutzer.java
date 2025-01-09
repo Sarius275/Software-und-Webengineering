@@ -1,4 +1,7 @@
-package quizzer;
+package Klassen;
+
+import Interfaces.FragenService;
+import Interfaces.FragenkatalogService;
 
 import java.util.List;
 
