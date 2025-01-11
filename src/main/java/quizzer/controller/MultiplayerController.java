@@ -18,7 +18,7 @@ public class MultiplayerController {
     private AngemeldeterBenutzerService angBenutzerService;
 
     @GetMapping("/multiplayer")
-    public String getPlayer2NamePage(Model model) {
+    public String getPlayer2NamePage() {
         return "Multiplayer";
     }
 
