@@ -1,5 +1,8 @@
 package quizzer.service;
 
+import quizzer.model.Fragenkatalog;
+
 public interface FragenkatalogService {
-    void Fragenkatalogerstellen();
+    Fragenkatalog erstellen(Fragenkatalog katalog);
+    Fragenkatalog bearbeiten(Fragenkatalog katalog);
 }

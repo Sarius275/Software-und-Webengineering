@@ -1,11 +1,8 @@
 package quizzer.service;
 
-public interface BenutzerService {
-/*    BenutzerRepository repo;
+import quizzer.model.Benutzer;
 
-    @Autowired
-    public Benutzer(BenutzerRepository repo) {
-        repo.save(repo);
-    }
-    */
+public interface BenutzerService {
+    Benutzer erstellen(Benutzer benutzer);
+    Benutzer findByBenutzername(String benutzername);
 }
