@@ -1,4 +1,4 @@
-package Klassen;
+package quizzer.model;
 
 import java.util.List;
 

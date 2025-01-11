@@ -1,4 +1,4 @@
-package Interfaces;
+package quizzer.service;
 
 public interface BenutzerService {
 /*    BenutzerRepository repo;

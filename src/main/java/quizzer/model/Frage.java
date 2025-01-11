@@ -1,4 +1,4 @@
-package Klassen;
+package quizzer.model;
 
 public class Frage {
     private int id;
