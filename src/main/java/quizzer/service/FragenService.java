@@ -1,5 +1,8 @@
 package quizzer.service;
 
+import quizzer.model.Frage;
+
 public interface FragenService {
-    void Frageerstellen();
+    Frage erstellen(Frage frage);
+    Frage bearbeiten(Frage frage);
 }
