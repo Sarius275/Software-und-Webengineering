@@ -1,16 +1,22 @@
 package quizzer.model;
 
-import quizzer.service.FragenService;
-import quizzer.service.FragenkatalogService;
+import jakarta.persistence.Entity;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
-import java.util.List;
-
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class AngemeldeterBenutzer extends Benutzer {
-    private String benutzerName;
-    private String passwort;
-    private String eMail;
-    private FragenkatalogService fragenkatalogService;
-    private List<Fragenkatalog> fragenkataloge;
-    private FragenService fragenService;
-    private List<Frage> fragen;
+
+    private String email;
+    private String password;
+
+    public AngemeldeterBenutzer(String name, String email, String password) {
+        super(name);
+        this.email = email;
+        this.password = password;
+    }
 }

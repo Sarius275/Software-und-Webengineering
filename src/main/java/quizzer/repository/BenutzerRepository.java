@@ -1,8 +1,8 @@
 package quizzer.repository;
 
-/*
-@Repository
-public interface BenutzerRepository extends CrudRepository {
+import org.springframework.data.repository.CrudRepository;
+import quizzer.model.Benutzer;
 
+public interface BenutzerRepository extends CrudRepository<Benutzer, Long> {
+    Benutzer findByBenutzername(String benutzername);
 }
-*/

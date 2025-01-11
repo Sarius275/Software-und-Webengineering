@@ -1,6 +1,8 @@
 package quizzer.service;
 
+import org.springframework.stereotype.Service;
 import quizzer.model.AngemeldeterBenutzer;
+
 
 public interface AngemeldeterBenutzerService {
     AngemeldeterBenutzer anmelden(String username);
