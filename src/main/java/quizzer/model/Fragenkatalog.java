@@ -1,3 +1,4 @@
+//Simon
 package quizzer.model;
 
 import jakarta.persistence.*;
@@ -7,7 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -16,18 +17,43 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Fragenkatalog {
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
-    private String name;
-    private int erstellerId;
-    private String erstellungsdatum;
-    @OneToMany(cascade = CascadeType.ALL)
-    private List<Frage> fragen;
 
+    private String name;
+
+    private int erstellerId;
+
+    @Column(name = "erstellungsdatum", nullable = false, updatable = false)
+    private LocalDateTime erstellungsdatum;
+
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "fragenkatalog_id")
+    private List<Frage> fragen = new ArrayList<>();
+
+    /**
+     * Setze das aktuelle Datum und die Uhrzeit als Erstellungsdatum
+     */
     @PrePersist
-    public void setErstellungsdatumBeforeSave() {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        this.erstellungsdatum = LocalDateTime.now().format(formatter);
+    public void setErstellungsdatum() {
+        this.erstellungsdatum = LocalDateTime.now();
+    }
+
+    /**
+     * Methode zum Hinzufügen von Fragen
+     * @param frage
+     */
+    public void addFrage(Frage frage) {
+        this.fragen.add(frage);
+    }
+
+    /**
+     * Methode zum Entfernen von Fragen
+     * @param frage
+     */
+    public void removeFrage(Frage frage) {
+        this.fragen.remove(frage);
     }
 }

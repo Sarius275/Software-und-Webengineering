@@ -1,8 +1,17 @@
+//Simon
 package quizzer.service;
 
-import quizzer.model.Quiz;
+import quizzer.model.Gast;
+
+import java.util.List;
 
 public interface GastService {
-    void Quizstarten(Quiz quiz);
-    void Quizbeenden(Quiz quiz);
+
+    Gast saveGast(Gast gast);
+
+    Gast getGastById(Long id);
+
+    List<Gast> getAllGaeste();
+
+    void deleteGast(Long id);
 }
