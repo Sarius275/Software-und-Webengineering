@@ -23,6 +23,10 @@ public class Statistik {
     @ManyToOne
     private Quiz quiz; // Verknüpfung mit einem bestimmten Quiz
 
+    @ManyToOne
+    @JoinColumn(name = "benutzer_id") // Verknüpfung mit der Benutzer-Entity
+    private Benutzer benutzer;
+
     private int punkte; // Die im Quiz erzielten Punkte
 
     private int beantworteteFragen;

@@ -15,8 +15,8 @@ public class AngemeldeterBenutzer extends Benutzer {
     private String email;
     private String password;
 
-    public AngemeldeterBenutzer(String name, String email, String password) {
-        super(name);
+    public AngemeldeterBenutzer(String benutzername, String email, String password) {
+        super(benutzername);
         this.email = email;
         this.password = password;
     }
