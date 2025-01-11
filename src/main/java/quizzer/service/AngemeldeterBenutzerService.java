@@ -1,10 +1,14 @@
+//Simon
 package quizzer.service;
 
-import org.springframework.stereotype.Service;
 import quizzer.model.AngemeldeterBenutzer;
 
-@Service
+import java.util.List;
+
 public interface AngemeldeterBenutzerService {
-    AngemeldeterBenutzer anmelden(String username);
-    AngemeldeterBenutzer erstellen(AngemeldeterBenutzer benutzer);
+    AngemeldeterBenutzer saveAngemeldeterBenutzer(AngemeldeterBenutzer benutzer);
+    AngemeldeterBenutzer getAngemeldeterBenutzerById(Long id);
+    AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername);
+    List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer();
+    void deleteAngemeldeterBenutzer(Long id);
 }

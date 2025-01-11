@@ -1,10 +1,17 @@
+//Simon
 package quizzer.service;
 
-import org.springframework.stereotype.Service;
-import quizzer.model.Quiz;
+import quizzer.model.Gast;
 
-@Service
+import java.util.List;
+
 public interface GastService {
-    void Quizstarten(Quiz quiz);
-    void Quizbeenden(Quiz quiz);
+
+    Gast saveGast(Gast gast);
+
+    Gast getGastById(Long id);
+
+    List<Gast> getAllGaeste();
+
+    void deleteGast(Long id);
 }

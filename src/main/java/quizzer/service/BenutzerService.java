@@ -1,10 +1,19 @@
+//Simon
 package quizzer.service;
 
-import org.springframework.stereotype.Service;
 import quizzer.model.Benutzer;
 
-@Service
+import java.util.List;
+
 public interface BenutzerService {
-    Benutzer erstellen(Benutzer benutzer);
-    Benutzer findByBenutzername(String benutzername);
+
+    Benutzer saveBenutzer(Benutzer benutzer);
+
+    Benutzer getBenutzerById(Long id);
+
+    Benutzer getBenutzerByBenutzername(String benutzername);
+
+    List<Benutzer> getAllBenutzer();
+
+    void deleteBenutzer(Long id);
 }
