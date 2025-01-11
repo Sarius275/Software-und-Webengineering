@@ -12,7 +12,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Gast extends Benutzer {
 
-    public Gast(String name) {
-        super(name);
+    public Gast(String benutzername) {
+        super(benutzername);
     }
 }
