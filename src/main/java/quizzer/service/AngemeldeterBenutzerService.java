@@ -11,4 +11,8 @@ public interface AngemeldeterBenutzerService {
     AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername);
     List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer();
     void deleteAngemeldeterBenutzer(Long id);
+    AngemeldeterBenutzer getLoggedInBenutzer();
+    void login(AngemeldeterBenutzer benutzer);
+    void logout();
+    boolean isLoggedIn();
 }

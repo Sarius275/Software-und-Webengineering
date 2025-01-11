@@ -22,4 +22,8 @@ public abstract class Benutzer {
     public Benutzer(String benutzername) {
         this.benutzername = benutzername;
     }
+
+    public String getName() {
+        return benutzername;
+    }
 }
