@@ -18,4 +18,6 @@ public interface StatistikService {
     List<Statistik> getStatistikenByBenutzerAndQuiz(Benutzer benutzer, Quiz quiz);
 
     List<Statistik> getStatistikenWithPunkteGreaterThan(int punkte);
+
+    List<Statistik> getStatistikenByBenutzerId(long benutzerId);
 }

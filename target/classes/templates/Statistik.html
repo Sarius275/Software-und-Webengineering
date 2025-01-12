@@ -1,10 +1,9 @@
-<!-- Erik -->
+<!-- Simon-->
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="de">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Statistiken</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -23,8 +22,36 @@
         </div>
     </div>
 </div>
-<div class="container">
-    <b>Hier werden dann Statistiken stehen, sobald die Logik da ist</b>
-</div>
+
+<main class="container">
+    <h1>Statistiken</h1>
+
+    <div th:if="${message != null}">
+        <p th:text="${message}"></p>
+    </div>
+
+    <div th:if="${statistiken != null}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Quiz</th>
+                    <th>Punkte</th>
+                    <th>Beantwortete Fragen</th>
+                    <th>Korrekte Antworten</th>
+                    <th>Spielzeit</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="statistik : ${statistiken}">
+                    <td th:text="${statistik.quiz.name}"></td>
+                    <td th:text="${statistik.punkte}"></td>
+                    <td th:text="${statistik.beantworteteFragen}"></td>
+                    <td th:text="${statistik.korrekteAntworten}"></td>
+                    <td th:text="${statistik.spielzeit}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
 </body>
 </html>

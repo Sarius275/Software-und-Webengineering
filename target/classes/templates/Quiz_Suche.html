@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>quizzer.model.Quiz suchen</title>
+    <title>Quiz Suche</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -26,17 +26,24 @@
 <main class="container">
     <div class="question-input">
         <label for="search-bar">Search:</label>
-        <form th:action="@{/quiz-suche}" method="get" style="display: flex; align-items: center; gap: 10px;">
-            style="display: flex; align-items: center; gap: 10px;">
-            <input type="text" id="search-bar" placeholder="Search..." style="flex: 1; padding: 10px;">
-            <button class="mark-correct-btn">Filtern</button>
+        <form th:action="@{/quiz_suche}" method="get" style="display: flex; align-items: center; gap: 10px;">
+            <input type="text" id="search-bar" name="search" placeholder="Search..." style="flex: 1; padding: 10px;">
+            <button class="mark-correct-btn" type="submit">Filtern</button>
         </form>
     </div>
 
     <div class="answers" style="margin-top: 20px;">
-        <div th:each="katalog : ${kataloge}" style="text-align: center; border: 1px solid black; padding: 15px; font-style: normal;">
-            Vorschläge an Fragenkatalogen bzw. Suchergebnisse
-            <span th:text="${katalog}"></span>
+        <h2>Suchergebnisse:</h2>
+        <div th:if="${#lists.isEmpty(kataloge)}">
+            <p>Keine Fragenkataloge gefunden.</p>
+        </div>
+        <div th:each="katalog : ${kataloge}"
+             style="text-align: center; border: 1px solid black; padding: 15px; margin: 10px 0;">
+            <span th:text="${katalog.name}"></span>
+            <form th:action="@{/quiz_starten}" method="post" style="margin-top: 10px;">
+                <input type="hidden" name="katalogId" th:value="${katalog.id}">
+                <button type="submit" class="startbtn">Quiz starten</button>
+            </form>
         </div>
     </div>
 </main>

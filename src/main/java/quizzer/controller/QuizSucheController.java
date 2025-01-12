@@ -39,7 +39,7 @@ public class QuizSucheController {
         }
 
         model.addAttribute("kataloge", kataloge);
-        return "redirect:/quiz_suche";
+        return "Quiz_Suche";
     }
 
     @PostMapping("/quiz_starten")

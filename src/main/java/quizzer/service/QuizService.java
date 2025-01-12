@@ -1,9 +1,9 @@
-//Simon
 package quizzer.service;
 
 import quizzer.model.Fragenkatalog;
 import quizzer.model.Quiz;
 import quizzer.model.Statistik;
+import quizzer.model.Benutzer;
 
 import java.util.List;
 
@@ -15,7 +15,8 @@ public interface QuizService {
 
     void updateQuizPunkte(int quizId, int punkte);
 
-    Statistik createStatistikForQuiz(int quizId, int beantworteteFragen, int korrekteAntworten);
+    // Diese Methode erstellt eine Statistik für ein abgeschlossenes Quiz und speichert sie.
+    Statistik createStatistikForQuiz(int quizId, int punkte, int beantworteteFragen, int korrekteAntworten, Benutzer benutzer);
 
     void startQuiz(Fragenkatalog fragenkatalog);
 
