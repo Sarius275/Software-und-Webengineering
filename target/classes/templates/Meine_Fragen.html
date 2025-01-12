@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meine Fragen</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/startseite}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
@@ -37,14 +37,14 @@
         <b>Hier sind deine erstellten Fragen:</b>
         <ul>
             <li>
-                quizzer.Frage 1: <em>Was ist die Hauptstadt von Deutschland?</em>
+                quizzer.model.Frage 1: <em>Was ist die Hauptstadt von Deutschland?</em>
                 <div>
                     <button class="save-btn">Bearbeiten</button>
                     <button class="save-btn">Löschen</button>
                 </div>
             </li>
             <li>
-                quizzer.Frage 2: <em>2 + 2 = ?</em>
+                quizzer.model.Frage 2: <em>2 + 2 = ?</em>
                 <div>
                     <button class="save-btn">Bearbeiten</button>
                     <button class="save-btn">Löschen</button>

@@ -1,41 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>quizzer.Quiz suchen</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Quiz Suche</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
 
-<!-- quizzer.Main Section -->
 <main class="container">
     <div class="question-input">
         <label for="search-bar">Search:</label>
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <input type="text" id="search-bar" placeholder="Search..." style="flex: 1; padding: 10px;">
-            <button class="mark-correct-btn">Filtern</button>
-        </div>
+        <form th:action="@{/quiz_suche}" method="get" style="display: flex; align-items: center; gap: 10px;">
+            <input type="text" id="search-bar" name="search" placeholder="Search..." style="flex: 1; padding: 10px;">
+            <button class="mark-correct-btn" type="submit">Filtern</button>
+        </form>
     </div>
 
     <div class="answers" style="margin-top: 20px;">
-        <div style="text-align: center; border: 1px solid black; padding: 15px; font-style: normal;">
-            Vorschläge an Fragenkatalogen bzw. Suchergebnisse
+        <h2>Suchergebnisse:</h2>
+        <div th:if="${#lists.isEmpty(kataloge)}">
+            <p>Keine Fragenkataloge gefunden.</p>
+        </div>
+        <div th:each="katalog : ${kataloge}"
+             style="text-align: center; border: 1px solid black; padding: 15px; margin: 10px 0;">
+            <span th:text="${katalog.name}"></span>
+            <form th:action="@{/quiz_starten}" method="post" style="margin-top: 10px;">
+                <input type="hidden" name="katalogId" th:value="${katalog.id}">
+                <button type="submit" class="startbtn">Quiz starten</button>
+            </form>
         </div>
     </div>
 </main>

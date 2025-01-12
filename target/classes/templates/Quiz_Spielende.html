@@ -3,22 +3,22 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>quizzer.Quiz Spielende</title>
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>quizzer.model.Quiz Spielende</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a href="Startseite.html">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
-        <a href="Meine_Fragenkataloge.html">Meine Fragenkataloge</a>
-        <a href="Meine_Fragen.html">Meine Fragen</a>
-        <a href="Login.html">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a href="Profil_Ansicht.html">Mein Profil</a>
-            <a href="Statistik.html">Statistiken</a>
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
@@ -26,13 +26,14 @@
 <div class="container">
     <b>Herzlichen Glückwunsch!</b><br>
     Sie haben das Spiel erfolgreicht beendet!
-    Hier würden später ein kurzes bisschen quizzer.Statistik über den Ausgang des Spieles stehen
+    Hier würden später ein kurzes bisschen quizzer.model.Statistik über den Ausgang des Spieles stehen
 </div>
 
 <div class="Katalog-actions">
     <button type="submit" class="bckTMnMnu" onclick="window.location.href='Startseite.html'">Return to quizzer.Main Menu
     </button>
-    <button type="button" class="rply" onclick="window.location.href='Quiz_Suche.html'">Anderes quizzer.Quiz Wählen</button>
+    <button type="button" class="rply" onclick="window.location.href='Quiz_Suche.html'">Anderes quizzer.model.Quiz
+        Wählen</button>
 </div>
 </body>
 </html>
