@@ -1,35 +1,31 @@
 package quizzer.serviceImplementation;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import quizzer.model.Statistik;
+import quizzer.repository.StatistikRepository;
 import quizzer.service.StatistikService;
 
 import java.util.List;
 
 @Service
 public class StatistikServiceImpl implements StatistikService {
+
+    @Autowired
+    private StatistikRepository statistikRepository;
+
     @Override
     public Statistik saveStatistik(Statistik statistik) {
-        return null;
+        return statistikRepository.save(statistik);
     }
 
     @Override
-    public List<Statistik> getStatistikenByQuizId(int quizId) {
-        return List.of();
+    public List<Statistik> findAllStatistiken() {
+        return statistikRepository.findAll();
     }
 
     @Override
-    public List<Statistik> getStatistikenByBenutzerId(int benutzerId) {
-        return List.of();
-    }
-
-    @Override
-    public List<Statistik> getStatistikenByBenutzerIdAndQuizId(int benutzerId, int quizId) {
-        return List.of();
-    }
-
-    @Override
-    public List<Statistik> getStatistikenWithPunkteGreaterThan(int punkte) {
-        return List.of();
+    public List<Statistik> getStatistikenByBenutzerId(Long benutzerId) {
+        return statistikRepository.findByBenutzerId(benutzerId);
     }
 }

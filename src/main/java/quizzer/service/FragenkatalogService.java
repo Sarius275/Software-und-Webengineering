@@ -3,6 +3,7 @@ package quizzer.service;
 
 import quizzer.model.Fragenkatalog;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public interface FragenkatalogService {

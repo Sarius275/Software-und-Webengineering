@@ -10,4 +10,6 @@ public class StatistikController {
     public String statistik() {
         return "Statistik";
     }
+
+
 }
