@@ -7,7 +7,7 @@ import java.util.List;
 @Controller
 public class FragenAnsichtController {
 
-    @GetMapping("/fragen-ansicht")
+    @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(Model model) {
         model.addAttribute("catalogTitle", "Beispiel Fragenkatalog");
         List<String> questions = List.of("Frage 1: huh?", "Frage 2: where..?");
