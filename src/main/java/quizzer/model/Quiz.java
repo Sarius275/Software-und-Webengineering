@@ -16,6 +16,8 @@ public class Quiz {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int id;
 
+    private String name;
+
     @ManyToOne
     private Fragenkatalog fragenkatalog;
 
@@ -23,7 +25,7 @@ public class Quiz {
 
     public Quiz(Fragenkatalog fragenkatalog) {
         this.fragenkatalog = fragenkatalog;
-        this.punkte = 0;
+        this.name = fragenkatalog.getName();
     }
 
     public void updatePunkte(int punkte) {

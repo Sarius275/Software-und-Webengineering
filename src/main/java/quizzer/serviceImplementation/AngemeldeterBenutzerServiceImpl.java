@@ -40,8 +40,8 @@ public class AngemeldeterBenutzerServiceImpl implements AngemeldeterBenutzerServ
     }
 
     @Override
-    public void login(AngemeldeterBenutzer benutzer) {
-
+    public boolean login(AngemeldeterBenutzer benutzer, String password) {
+        return true;
     }
 
     @Override

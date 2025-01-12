@@ -34,7 +34,8 @@ public class MultiplayerController {
 
         model.addAttribute("player1_name", player1.getName());
         model.addAttribute("player2_name", player2.getName());
+        model.addAttribute("spielmodus", "Multiplayer");
 
-        return "Quiz_Suche";
+        return "redirect:/quiz_suche";
     }
 }

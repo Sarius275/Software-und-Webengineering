@@ -2,12 +2,12 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <title>quizspielen</title>
+    <title>Quiz spielen</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a th:href="@{/Startseite.html}">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
         <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
@@ -23,20 +23,40 @@
 </div>
 
 <main class="container">
-
+    <!-- Fortschrittsanzeige -->
     <div style="display: flex; justify-content: flex-end; margin: 10px 0;">
-        <div style="border: 1px solid black; padding: 5px 10px; text-align: center;"> 1 / 10</div>
+        <div style="border: 1px solid black; padding: 5px 10px; text-align: center;">
+            <span th:text="${currentQuestionIndex + 1}"></span> /
+            <span th:text="${totalQuestions}"></span>
+        </div>
     </div>
 
+    <!-- Spieleranzeige (für Multiplayer) -->
+    <div th:if="${spielmodus == 'Multiplayer'}" style="margin-bottom: 20px; font-weight: bold; text-align: center;">
+        <span th:text="${player}"></span> ist dran!
+    </div>
+
+    <!-- Frage -->
     <div style="margin-bottom: 20px;">
         <label for="question-input" class="textarea-label" style="display: block; margin-bottom: 5px;">Frage:</label>
         <textarea id="question-input" th:text="${question}" class="question-input"
-                  style="width: 100%; height: 80px; font-size: 18px; padding: 10px; border: 1px solid black; box-sizing: border-box;"></textarea>
+                  style="width: 100%; height: 80px; font-size: 18px; padding: 10px; border: 1px solid black; box-sizing: border-box;"
+                  readonly></textarea>
     </div>
 
-    <div class="answers" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <button th:each="answer : ${answers}" class="answer-box" th:text="${answer}"></button>
-    </div>
+    <!-- Antworten -->
+    <form action="/quiz_beantworten" method="post">
+        <div class="answers" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <input type="hidden" name="_csrf" th:value="${_csrf.token}">
+            <input type="hidden" name="spielmodus" th:value="${spielmodus}">
+            <input type="hidden" name="questionIndex" th:value="${currentQuestionIndex}">
+
+            <button type="submit" th:each="answer : ${answers}"
+                    name="answer" th:value="${answer}"
+                    class="answer-box" th:text="${answer}">
+            </button>
+        </div>
+    </form>
 </main>
 </body>
 </html>
