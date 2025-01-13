@@ -1,4 +1,3 @@
-<!-- Omar -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -36,23 +35,22 @@
     <div class="container">
         <b>Hier sind deine erstellten Fragen:</b>
         <ul>
-            <li>
-                quizzer.model.Frage 1: <em>Was ist die Hauptstadt von Deutschland?</em>
+            <li th:each="frage : ${fragen}">
+                <strong th:text="'Frage ' + ${frage.id} + ': '"></strong>
+                <em th:text="${frage.frage}"></em>
                 <div>
-                    <button class="save-btn">Bearbeiten</button>
-                    <button class="save-btn">Löschen</button>
-                </div>
-            </li>
-            <li>
-                quizzer.model.Frage 2: <em>2 + 2 = ?</em>
-                <div>
-                    <button class="save-btn">Bearbeiten</button>
-                    <button class="save-btn">Löschen</button>
+                    <button class="save-btn" th:onclick="|window.location.href='@{/fragen_ansicht(id=${frage.id})}'|">
+                        Bearbeiten
+                    </button>
+                    <form th:action="@{/frage_loeschen}" method="post" style="display: inline;">
+                        <input type="hidden" name="id" th:value="${frage.id}"/>
+                        <button class="save-btn" type="submit">Löschen</button>
+                    </form>
                 </div>
             </li>
         </ul>
+        <button class="save-btn" th:onclick="|window.location.href='@{/fragen_ansicht}'|">Neue Frage erstellen</button>
     </div>
 </div>
-<script src="script.js"></script>
 </body>
 </html>

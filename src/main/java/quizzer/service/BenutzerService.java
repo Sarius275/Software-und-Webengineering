@@ -16,4 +16,6 @@ public interface BenutzerService {
     List<Benutzer> getAllBenutzer();
 
     void deleteBenutzer(Long id);
+
+    boolean existsBenutzerByBenutzername(String benutzername);
 }

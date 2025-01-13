@@ -32,4 +32,9 @@ public class BenutzerServiceImpl implements BenutzerService {
     public void deleteBenutzer(Long id) {
 
     }
+
+    @Override
+    public boolean existsBenutzerByBenutzername(String benutzername) {
+        return false;
+    }
 }

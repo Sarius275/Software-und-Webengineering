@@ -1,17 +1,65 @@
+//Simon
 package quizzer.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.Frage;
+import quizzer.repository.FrageRepository;
+import quizzer.service.FrageService;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 public class FragenAnsichtController {
 
-    @GetMapping("/fragen-ansicht")
-    public String fragenAnsichtPage(Model model) {
-        model.addAttribute("catalogTitle", "Beispiel Fragenkatalog");
-        List<String> questions = List.of("Frage 1: huh?", "Frage 2: where..?");
-        model.addAttribute("questions", questions);
-        return "Fragenkatalog_Ansicht";
+    @Autowired
+    private FrageService frageService;
+
+    @GetMapping("/fragen_ansicht")
+    public String fragenAnsichtPage(
+            @RequestParam(value = "id", required = false) Long id,
+            Model model) {
+
+        Frage frage;
+        if (id != null) {
+            // Wenn eine ID übergeben wird, versuche, die Frage aus der Datenbank zu holen
+            frage = frageService.getFrageById(id);
+        } else {
+            // Wenn keine ID übergeben wird, erstelle eine neue, leere Frage
+            frage = new Frage();
+            frage.setAntworten(new ArrayList<>(4)); // Leere Liste mit 4 Einträgen
+        }
+
+        model.addAttribute("frage", frage);
+        return "Fragen_Ansicht";
+    }
+
+    @PostMapping("/fragen_speichern")
+    public String speichernFrage(
+            @RequestParam(value = "id", required = false) Integer id,
+            @RequestParam("frage") String frageText,
+            @RequestParam("antwortA") String antwortA,
+            @RequestParam("antwortB") String antwortB,
+            @RequestParam("antwortC") String antwortC,
+            @RequestParam("antwortD") String antwortD) {
+
+        List<String> antworten = new ArrayList<>();
+        antworten.add(antwortA);  // Erste Antwort ist die richtige
+        antworten.add(antwortB);
+        antworten.add(antwortC);
+        antworten.add(antwortD);
+
+        Frage frage = (id != null) ? frageService.getFrageById(id) : new Frage();
+        if (frage != null) {
+            frage.setFrage(frageText);
+            frage.setAntworten(antworten);
+            frageService.saveFrage(frage);
+        }
+        return "redirect:/meine_fragen";
     }
 }
