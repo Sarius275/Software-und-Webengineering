@@ -108,7 +108,7 @@ public class QuizSpielenController {
         if (currentQuestionIndex >= fragen.size()) {
             // Statistik für das Quiz speichern
             Statistik statistik = quizService.createStatistikForQuiz(
-                    quizId, player1Score + player2Score, currentQuestionIndex, player1Score + player2Score, benutzerService.getBenutzerById(benutzerId));
+                    quizId, player1Score, currentQuestionIndex, player1Score, benutzerService.getBenutzerById(benutzerId));
 
             model.addAttribute("player1Score", player1Score);
             model.addAttribute("player2Score", isMultiplayer ? player2Score : null);

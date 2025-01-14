@@ -10,8 +10,8 @@ import java.util.List;
 
 @Repository
 public interface StatistikRepository extends CrudRepository<Statistik, Integer> {
-    List<Statistik> findByQuizId(int quizId);
-    List<Statistik> findByBenutzerId(int benutzerId);
-    List<Statistik> findByBenutzerIdAndQuizId(int benutzerId, int quizId);
-    List<Quiz> findByPunkteGreaterThan(int punkte);
+    List<Statistik> findByQuizId(long quizId);
+    List<Statistik> findByBenutzerId(long benutzerId);
+    List<Statistik> findByBenutzerIdAndQuizId(long benutzerId, long quizId);
+    List<Quiz> findByPunkteGreaterThan(long punkte);
 }

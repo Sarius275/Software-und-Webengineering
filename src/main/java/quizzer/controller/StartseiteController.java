@@ -26,9 +26,15 @@ public class StartseiteController {
             // Wenn kein Benutzer in der Sitzung ist, erstelle einen Gast-Benutzer
             Gast gast = new Gast();
             gast.setBenutzername("Gast");
-            session.setAttribute("loggedInBenutzer", gast);
+            session.setAttribute("benutzer", gast);
         }
 
         return "Startseite";
+    }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();
+        return "redirect:/";
     }
 }
