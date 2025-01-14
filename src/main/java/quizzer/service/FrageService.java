@@ -9,11 +9,9 @@ public interface FrageService {
 
     Frage saveFrage(Frage frage);
 
-    Frage getFrageById(Integer id);
+    Frage getFrageById(long id);
 
-    Frage getFrageByFrage(String frage);
+    List<Frage> getAlleFragen();
 
-    List<Frage> getAllFragen();
-
-    void deleteFrage(Integer id);
+    void loescheFrage(long id);
 }

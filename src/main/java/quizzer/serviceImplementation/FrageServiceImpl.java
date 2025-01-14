@@ -14,22 +14,17 @@ public class FrageServiceImpl implements FrageService {
     }
 
     @Override
-    public Frage getFrageById(Integer id) {
+    public Frage getFrageById(long id) {
         return null;
     }
 
     @Override
-    public Frage getFrageByFrage(String frage) {
-        return null;
-    }
-
-    @Override
-    public List<Frage> getAllFragen() {
+    public List<Frage> getAlleFragen() {
         return List.of();
     }
 
     @Override
-    public void deleteFrage(Integer id) {
+    public void loescheFrage(long id) {
 
     }
 }

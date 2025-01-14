@@ -1,12 +1,20 @@
+//Simon
 package quizzer.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.AngemeldeterBenutzer;
+import quizzer.service.BenutzerService;
 
 @Controller
 public class RegistrierenController {
+
+    @Autowired
+    private BenutzerService benutzerService;
 
     @GetMapping("/registrieren")
     public String showRegistrieren() {
@@ -14,8 +22,27 @@ public class RegistrierenController {
     }
 
     @PostMapping("/registrieren")
-    public String registrieren(@RequestParam String username, @RequestParam String password, @RequestParam String email) {
-        // Logik zum registrieren fehlt
-        return "redirect:/";
+    public String registrieren(
+            @RequestParam String benutzername,
+            @RequestParam String password,
+            @RequestParam String email,
+            Model model) {
+
+        // Überprüfen, ob der Benutzername bereits existiert
+        if (benutzerService.existsBenutzerByBenutzername(benutzername)) {
+            model.addAttribute("error", "Der Benutzername ist bereits vergeben.");
+            return "Registrieren";
+        }
+
+        // Neuen Benutzer erstellen
+        AngemeldeterBenutzer neuerBenutzer = new AngemeldeterBenutzer();
+        neuerBenutzer.setBenutzername(benutzername);
+        neuerBenutzer.setPassword(password);
+        neuerBenutzer.setEmail(email);
+
+        // Benutzer speichern
+        benutzerService.saveBenutzer(neuerBenutzer);
+
+        return "redirect:/login";
     }
 }

@@ -25,7 +25,7 @@
     <div class="menu-icon">
         ☰
         <div class="menu-icon-content">
-            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/profil_ansicht(benutzerId=${benutzer.id})}">Mein Profil</a>
             <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
@@ -33,15 +33,34 @@
 
 <div class="containerAlt2">
     <h1>Dein Profil</h1>
-    <div class="container">
-        <p><b>Benutzername:</b> Benutzer123</p>
-        <p><b>E-Mail:</b> benutzer@example.com</p>
-        <p><b>Erstellte Fragen:</b> 2</p>
-        <p><b>Erstellte Fragenkataloge:</b> 2</p>
-        <button class="save-btn">Profil bearbeiten</button>
-        <button class="startbtn beenden" th:onclick="|window.location.href='@{/}'|">Zurück zur Startseite</button>
 
+    <!-- Benutzerinformationen -->
+    <div class="container">
+        <p><b>Benutzername:</b> <span th:text="${benutzer.benutzername}"></span></p>
+        <p><b>E-Mail:</b> <span th:text="${benutzer.email}"></span></p>
+        <p><b>Erstellte Fragen:</b> <span th:text="${benutzer.fragen.size()}"></span></p>
+        <p><b>Erstellte Fragenkataloge:</b> <span th:text="${benutzer.fragenkataloge.size()}"></span></p>
     </div>
+
+    <!-- Formular zum Ändern der E-Mail und des Passworts -->
+    <div class="form-container">
+        <form th:action="@{/profil_update}" method="post">
+            <input type="hidden" name="benutzerId" th:value="${benutzer.id}">
+
+            <label for="email">Neue E-Mail:</label>
+            <input type="email" id="email" name="email" placeholder="Neue E-Mail" required>
+            <br>
+
+            <label for="password">Neues Passwort:</label>
+            <input type="password" id="password" name="password" placeholder="Neues Passwort">
+            <br>
+
+            <button type="submit">Speichern</button>
+        </form>
+    </div>
+
+    <!-- Zurück zur Startseite -->
+    <button class="startbtn beenden" th:onclick="|window.location.href='@{/}'|">Zurück zur Startseite</button>
 </div>
 </body>
 </html>

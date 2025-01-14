@@ -7,5 +7,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface FrageRepository extends CrudRepository<Frage, Integer> {
-    Frage findByFrage(String frage);
+
 }
