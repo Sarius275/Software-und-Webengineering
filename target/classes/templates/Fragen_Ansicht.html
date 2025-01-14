@@ -1,6 +1,5 @@
-<!--Simon-->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Fragen Ansicht</title>
@@ -24,17 +23,17 @@
 </div>
 
 <div class="container">
-    <h1 th:if="${frage.id != null}">Frage bearbeiten</h1>
-    <h1 th:if="${frage.id == null}">Neue Frage erstellen</h1>
+    <h1 th:if="${frage?.id != null}">Frage bearbeiten</h1>
+    <h1 th:if="${frage?.id == null}">Neue Frage erstellen</h1>
 
     <form th:action="@{/fragen_speichern}" method="post">
         <!-- Verstecktes Feld für die Frage-ID -->
-        <input type="hidden" th:if="${frage.id != null}" name="id" th:value="${frage.id}" />
+        <input type="hidden" th:if="${frage?.id != null}" name="id" th:value="${frage.id}" />
 
         <!-- Frage -->
         <label for="frage">Frage:</label>
         <textarea id="frage" name="frage" class="question-input"
-                  th:placeholder="'Fragentext...'" th:text="${frage.frage}"></textarea>
+                  th:placeholder="'Fragentext...'" th:text="${frage?.frage}"></textarea>
 
         <!-- Antwortmöglichkeiten -->
         <div class="answers">
@@ -42,28 +41,28 @@
             <div class="answer-item">
                 <label for="antwortA">A (Richtige Antwort):</label>
                 <input type="text" id="antwortA" name="antworten" class="answer-box"
-                       th:value="${#lists.size(frage.antworten) > 0 ? frage.antworten[0] : ''}" required />
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 0 ? frage.antworten[0] : ''}" required />
             </div>
 
             <!-- Antwort B -->
             <div class="answer-item">
                 <label for="antwortB">B:</label>
                 <input type="text" id="antwortB" name="antworten" class="answer-box"
-                       th:value="${#lists.size(frage.antworten) > 1 ? frage.antworten[1] : ''}" required />
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 1 ? frage.antworten[1] : ''}" required />
             </div>
 
             <!-- Antwort C -->
             <div class="answer-item">
                 <label for="antwortC">C:</label>
                 <input type="text" id="antwortC" name="antworten" class="answer-box"
-                       th:value="${#lists.size(frage.antworten) > 2 ? frage.antworten[2] : ''}" required />
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 2 ? frage.antworten[2] : ''}" required />
             </div>
 
             <!-- Antwort D -->
             <div class="answer-item">
                 <label for="antwortD">D:</label>
                 <input type="text" id="antwortD" name="antworten" class="answer-box"
-                       th:value="${#lists.size(frage.antworten) > 3 ? frage.antworten[3] : ''}" required />
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 3 ? frage.antworten[3] : ''}" required />
             </div>
         </div>
 

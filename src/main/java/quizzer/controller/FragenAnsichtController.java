@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.Frage;
-import quizzer.repository.FrageRepository;
 import quizzer.service.FrageService;
 
 import java.util.ArrayList;
@@ -29,13 +28,16 @@ public class FragenAnsichtController {
         if (id != null) {
             // Wenn eine ID übergeben wird, versuche, die Frage aus der Datenbank zu holen
             frage = frageService.getFrageById(id);
+            if (frage != null && frage.getAntworten() == null) {
+                frage.setAntworten(new ArrayList<>());
+            }
         } else {
             // Wenn keine ID übergeben wird, erstelle eine neue, leere Frage
             frage = new Frage();
-            frage.setAntworten(new ArrayList<>(4)); // Leere Liste mit 4 Einträgen
+            frage.setAntworten(new ArrayList<>()); // Leere Liste mit 4 Einträgen
         }
 
-        model.addAttribute("frage", frage);
+        model.addAttribute("frage", frage != null ? frage : new Frage());
         return "Fragen_Ansicht";
     }
 
@@ -55,11 +57,9 @@ public class FragenAnsichtController {
         antworten.add(antwortD);
 
         Frage frage = (id != null) ? frageService.getFrageById(id) : new Frage();
-        if (frage != null) {
-            frage.setFrage(frageText);
-            frage.setAntworten(antworten);
-            frageService.saveFrage(frage);
-        }
+        frage.setFrage(frageText);
+        frage.setAntworten(antworten);
+        frageService.saveFrage(frage);
         return "redirect:/meine_fragen";
     }
 }
