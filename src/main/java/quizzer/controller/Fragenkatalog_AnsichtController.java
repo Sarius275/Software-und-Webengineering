@@ -18,7 +18,13 @@ public class Fragenkatalog_AnsichtController {
     }
 
     @GetMapping("/fragenkatalog_ansicht")
-    public String fragenkatalogAnsicht(@RequestParam(value = "id", required = false) Long id, Model model) {
+    public String fragenkatalogAnsicht(@RequestParam(value = "id", required = false) Long id, @RequestParam(value = "benutzerId", required = false) Long benutzerId, Model model) {
+
+        if (benutzerId == null) {
+            model.addAttribute("error", "Ungültige Benutzer-ID");
+            return "redirect:/?error=missingId";
+        }
+
         Fragenkatalog fragenkatalog;
 
         if (id != null) {

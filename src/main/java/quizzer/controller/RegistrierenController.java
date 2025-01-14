@@ -49,7 +49,7 @@ public class RegistrierenController {
 
         // Benutzer speichern
         angemeldeterBenutzerService.saveAngemeldeterBenutzer(neuerBenutzer);
-
+        angemeldeterBenutzerService.login(neuerBenutzer, neuerBenutzer.getPassword());
         return "redirect:/login";
     }
 }
