@@ -1,3 +1,4 @@
+//Simon
 package quizzer.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,10 @@ public class Quiz_SpielendeController {
 
     @Autowired
     private QuizService quizService;
+
+    public Quiz_SpielendeController(QuizService quizService) {
+        this.quizService = quizService;
+    }
 
     @GetMapping("/quiz_spielende")
     public String quizSpielende(Model model) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
     <meta name="generator" content="GitLab Pages">
@@ -24,36 +24,55 @@
 </div>
 
 <div class="container">
-    <label for="question">quizzer.Frage:</label>
-    <textarea id="question" class="question-input" placeholder="Textfeld für quizzer.model.Frage"></textarea>
+    <h1 th:if="${frage?.id != null}">Frage bearbeiten</h1>
+    <h1 th:if="${frage?.id == null}">Neue Frage erstellen</h1>
 
-    <div class="answers">
-        <div class="answer-item">
-            <input type="radio" id="correct-a" name="correct-answer" value="A" checked>
-            <label for="correct-a">Richtige Antwort</label>
-            <label for="answer-a"> A:</label>
-            <input type="text" id="answer-a" placeholder="Antwort A" class="answer-box">
+    <form th:action="@{/fragen_speichern}" method="post">
+        <!-- Verstecktes Feld für die Frage-ID -->
+        <input type="hidden" th:if="${frage?.id != null}" name="id" th:value="${frage.id}" />
+
+        <!-- Frage -->
+        <label for="frage">Frage:</label>
+        <textarea id="frage" name="frage" class="question-input"
+                  th:placeholder="'Fragentext...'" th:text="${frage?.frage}"></textarea>
+
+        <!-- Antwortmöglichkeiten -->
+        <div class="answers">
+            <!-- Antwort A (Richtige Antwort, immer die erste) -->
+            <div class="answer-item">
+                <label for="antwortA">A (Richtige Antwort):</label>
+                <input type="text" id="antwortA" name="antworten" class="answer-box"
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 0 ? frage.antworten[0] : ''}" required />
+            </div>
+
+            <!-- Antwort B -->
+            <div class="answer-item">
+                <label for="antwortB">B:</label>
+                <input type="text" id="antwortB" name="antworten" class="answer-box"
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 1 ? frage.antworten[1] : ''}" required />
+            </div>
+
+            <!-- Antwort C -->
+            <div class="answer-item">
+                <label for="antwortC">C:</label>
+                <input type="text" id="antwortC" name="antworten" class="answer-box"
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 2 ? frage.antworten[2] : ''}" required />
+            </div>
+
+            <!-- Antwort D -->
+            <div class="answer-item">
+                <label for="antwortD">D:</label>
+                <input type="text" id="antwortD" name="antworten" class="answer-box"
+                       th:value="${frage?.antworten != null && frage.antworten.size() > 3 ? frage.antworten[3] : ''}" required />
+            </div>
         </div>
 
-        <div class="answer-item">
-            <label for="answer-b"> B:</label>
-            <input type="text" id="answer-b" placeholder="Antwort B" class="answer-box">
+        <!-- Aktionen -->
+        <div class="controls">
+            <button type="submit" class="save-btn">Speichern</button>
+            <button type="button" class="cancel-btn" th:onclick="|window.location.href='@{/meine_fragen}'|">Abbrechen</button>
         </div>
-
-        <div class="answer-item">
-            <label for="answer-c"> C:</label>
-            <input type="text" id="answer-c" placeholder="Antwort C" class="answer-box">
-        </div>
-
-        <div class="answer-item">
-            <label for="answer-d"> D:</label>
-            <input type="text" id="answer-d" placeholder="Antwort D" class="answer-box">
-        </div>
-    </div>
-
-    <div class="controls">
-        <button class="save-btn">Speichern</button>
-    </div>
+    </form>
 </div>
 </body>
 </html>

@@ -1,6 +1,6 @@
+//Simon
 package quizzer.controller;
 
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -15,16 +15,18 @@ public class LoginController {
     @Autowired
     AngemeldeterBenutzerService angemeldeterBenutzerService;
 
+    public LoginController(AngemeldeterBenutzerService angemeldeterBenutzerService) {
+        this.angemeldeterBenutzerService = angemeldeterBenutzerService;
+    }
+
     @GetMapping("/login")
     public String showLogin() {
         return "Login";
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String benutzername, @RequestParam String password, Model model, @RequestParam HttpSession session) {
-        if (angemeldeterBenutzerService.authenticate(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
-            angemeldeterBenutzerService.login(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password);
-            session.setAttribute("loggedInBenutzer", angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername));
+    public String login(@RequestParam String benutzername, @RequestParam String password, Model model) {
+        if (angemeldeterBenutzerService.login(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
             return "redirect:/";
         } else {
             model.addAttribute("error", "Invalid credentials");

@@ -9,8 +9,8 @@ import java.util.List;
 @Service
 public class FragenkatalogServiceImpl implements FragenkatalogService {
     @Override
-    public Fragenkatalog saveFragenkatalog(Fragenkatalog fragenkatalog) {
-        return null;
+    public void saveFragenkatalog(Fragenkatalog fragenkatalog) {
+
     }
 
     @Override

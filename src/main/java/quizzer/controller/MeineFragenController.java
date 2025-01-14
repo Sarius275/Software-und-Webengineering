@@ -1,33 +1,37 @@
 package quizzer.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import quizzer.serviceImplementation.FrageServiceImpl;
+import quizzer.model.Frage;
+import quizzer.service.FrageService;
+
+import java.util.List;
 
 @Controller
 public class MeineFragenController {
 
-    private FrageServiceImpl frageService;
+    @Autowired
+    private FrageService frageService;
+
+    public MeineFragenController(FrageService frageService) {
+        this.frageService = frageService;
+    }
 
     @GetMapping("/meine_fragen")
-    public String meineFragen() {
-        // HTML aus dem Ordner templates
+    public String meineFragen(Model model) {
+        // Alle Fragen aus der Datenbank abrufen
+        List<Frage> fragen = frageService.getAlleFragen();
+        model.addAttribute("fragen", fragen);
         return "Meine_Fragen";
     }
 
-    @PostMapping("/meine_fragen/delete/{id}")
-    public String deleteQuestion(@PathVariable Integer id, Model model) {
-        // Lösche die Frage mit der angegebenen ID
-        frageService.deleteFrage(id);
-
-        // Aktualisiere die Liste der Fragen
-        model.addAttribute("questions", frageService.getAllFragen());
-        //noch nicht ganz sicher wie ich das filtern kann nach nur 'meine' Fragen
-
-        // Lade die Seite neu, ohne die gelöschte Frage
-        return "meine_fragen"; // Name der HTML-Seite mit der Liste der Fragen
+    @PostMapping("/frage_loeschen")
+    public String frageLoeschen(long id) {
+        // Frage löschen
+        frageService.loescheFrage(id);
+        return "redirect:/meine_fragen";
     }
 }

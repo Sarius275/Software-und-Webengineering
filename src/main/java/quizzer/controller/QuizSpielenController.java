@@ -1,3 +1,4 @@
+//Simon
 package quizzer.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,11 @@ public class QuizSpielenController {
 
     @Autowired
     private BenutzerService benutzerService;
+
+    public QuizSpielenController(QuizService quizService, BenutzerService benutzerService) {
+        this.quizService = quizService;
+        this.benutzerService = benutzerService;
+    }
 
     private int currentQuestionIndex = 0;
     private int player1Score = 0;

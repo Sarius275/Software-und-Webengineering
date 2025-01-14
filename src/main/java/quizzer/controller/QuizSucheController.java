@@ -23,6 +23,11 @@ public class QuizSucheController {
     @Autowired
     private QuizService quizService;
 
+    public QuizSucheController(FragenkatalogService fragenkatalogService, QuizService quizService) {
+        this.fragenkatalogService = fragenkatalogService;
+        this.quizService = quizService;
+    }
+
     @GetMapping("/singleplayer")
     public String singleplayer(Model model) {
         model.addAttribute("spielmodus", "Singleplayer");

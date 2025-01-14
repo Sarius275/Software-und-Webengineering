@@ -9,8 +9,7 @@ import java.util.List;
 @Service
 public class BenutzerServiceImpl implements BenutzerService {
     @Override
-    public Benutzer saveBenutzer(Benutzer benutzer) {
-        return null;
+    public void saveBenutzer(Benutzer benutzer) {
     }
 
     @Override
@@ -31,5 +30,10 @@ public class BenutzerServiceImpl implements BenutzerService {
     @Override
     public void deleteBenutzer(Long id) {
 
+    }
+
+    @Override
+    public boolean existsBenutzerByBenutzername(String benutzername) {
+        return false;
     }
 }

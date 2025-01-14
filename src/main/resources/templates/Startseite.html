@@ -24,6 +24,11 @@
     </div>
 </div>
 
+<h1>Willkommen bei Quizzer</h1>
+
+<div th:if="${errorMessage != null}" class="error">
+    <p th:text="${errorMessage}" style="color: red; font-weight: bold;"></p>
+</div>
 <div class="container containerAlt">
     <button class="startbtn" onclick="window.location.href='/singleplayer'">Singleplayer</button>
     <button class="startbtn" onclick="window.location.href='/multiplayer'">Multiplayer</button>
