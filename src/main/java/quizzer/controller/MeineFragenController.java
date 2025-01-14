@@ -16,6 +16,10 @@ public class MeineFragenController {
     @Autowired
     private FrageService frageService;
 
+    public MeineFragenController(FrageService frageService) {
+        this.frageService = frageService;
+    }
+
     @GetMapping("/meine_fragen")
     public String meineFragen(Model model) {
         // Alle Fragen aus der Datenbank abrufen

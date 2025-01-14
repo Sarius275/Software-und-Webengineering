@@ -1,7 +1,9 @@
 package quizzer.serviceImplementation;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import quizzer.model.AngemeldeterBenutzer;
+import quizzer.repository.AngemeldeterBenutzerRepository;
 import quizzer.service.AngemeldeterBenutzerService;
 
 import java.util.List;
@@ -9,9 +11,12 @@ import java.util.List;
 @Service
 public class AngemeldeterBenutzerServiceImpl implements AngemeldeterBenutzerService {
 
+    @Autowired
+    private AngemeldeterBenutzerRepository angemeldeterBenutzerrepo;
+
     @Override
-    public AngemeldeterBenutzer saveAngemeldeterBenutzer(AngemeldeterBenutzer benutzer) {
-        return null;
+    public void saveAngemeldeterBenutzer(AngemeldeterBenutzer benutzer) {
+        angemeldeterBenutzerrepo.save(benutzer);
     }
 
     @Override
@@ -22,11 +27,6 @@ public class AngemeldeterBenutzerServiceImpl implements AngemeldeterBenutzerServ
     @Override
     public AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername) {
         return null;
-    }
-
-    @Override
-    public List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer() {
-        return List.of();
     }
 
     @Override

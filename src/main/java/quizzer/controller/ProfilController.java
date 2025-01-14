@@ -21,6 +21,11 @@ public class ProfilController {
     @Autowired
     private AngemeldeterBenutzerService angemeldeterBenutzerService;
 
+    public ProfilController(BenutzerService benutzerService, AngemeldeterBenutzerService angemeldeterBenutzerService) {
+        this.benutzerService = benutzerService;
+        this.angemeldeterBenutzerService = angemeldeterBenutzerService;
+    }
+
     @GetMapping("/profil_ansicht")
     public String profilSeite(@RequestParam(value = "benutzerId", required = false) Long benutzerId, Model model) {
         if (benutzerId == null) {
@@ -57,7 +62,7 @@ public class ProfilController {
             benutzer.setPassword(password); // Passwort setzen
         }
 
-        benutzerService.saveBenutzer(benutzer);
+        angemeldeterBenutzerService.saveAngemeldeterBenutzer(benutzer);
         model.addAttribute("message", "Profil erfolgreich aktualisiert.");
         model.addAttribute("benutzer", benutzer);
 

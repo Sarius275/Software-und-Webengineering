@@ -11,6 +11,9 @@ import quizzer.model.Gast;
 @Controller
 public class StartseiteController {
 
+    public StartseiteController() {
+    }
+
     @GetMapping("/")
     public String showStartseite(HttpSession session, @RequestParam(value = "error", required = false) String error, Model model) {
         // Überprüfen, ob ein Benutzer bereits in der Sitzung gespeichert ist

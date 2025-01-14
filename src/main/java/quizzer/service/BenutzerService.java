@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface BenutzerService {
 
-    Benutzer saveBenutzer(Benutzer benutzer);
+    void saveBenutzer(Benutzer benutzer);
 
     Benutzer getBenutzerById(Long id);
 
