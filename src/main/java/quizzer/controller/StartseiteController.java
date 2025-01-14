@@ -15,7 +15,7 @@ public class StartseiteController {
             // Wenn kein Benutzer in der Sitzung ist, erstelle einen Gast-Benutzer
             Gast gast = new Gast();
             gast.setBenutzername("Gast");
-            session.setAttribute("benutzer", gast);
+            session.setAttribute("loggedInBenutzer", gast);
         }
 
         return "Startseite";

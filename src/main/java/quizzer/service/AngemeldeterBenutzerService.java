@@ -13,7 +13,8 @@ public interface AngemeldeterBenutzerService {
     List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer();
     void deleteAngemeldeterBenutzer(Long id);
     AngemeldeterBenutzer getLoggedInBenutzer();
-    boolean login(AngemeldeterBenutzer benutzer, String password);
+    void login(AngemeldeterBenutzer benutzer, String password);
+    boolean authenticate(AngemeldeterBenutzer benutzer, String password);
     void logout();
     boolean isLoggedIn(HttpSession session);
 }
