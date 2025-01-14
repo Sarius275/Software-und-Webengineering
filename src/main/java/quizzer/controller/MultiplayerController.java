@@ -25,7 +25,7 @@ public class MultiplayerController {
     @PostMapping("/multiplayer")
     public String startMultiplayer(@RequestParam("player2_name") String player2_name, Model model) {
 
-        Benutzer player1 = angBenutzerService.isLoggedIn() ? angBenutzerService.getLoggedInBenutzer() : null;
+        Benutzer player1 = angBenutzerService.isLoggedIn(request.getSession()) ? angBenutzerService.getLoggedInBenutzer() : null;
         Gast player2 = new Gast(player2_name);
 
         if (player1 == null) {

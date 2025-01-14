@@ -20,8 +20,10 @@ public class LoginController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String benutzername, @RequestParam String password, Model model) {
-        if (AngemeldeterBenutzerService.login(AngemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
+    public String login(@RequestParam String benutzername, @RequestParam String password, Model model, @RequestParam HttpSession session) {
+        if (angemeldeterBenutzerService.authenticate(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
+            angemeldeterBenutzerService.login(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password);
+            session.setAttribute("loggedInBenutzer", angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername));
             return "redirect:/";
         } else {
             model.addAttribute("error", "Invalid credentials");

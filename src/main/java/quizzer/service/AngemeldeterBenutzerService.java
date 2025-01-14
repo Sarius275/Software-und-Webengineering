@@ -1,12 +1,13 @@
 //Simon
 package quizzer.service;
 
+import jakarta.servlet.http.HttpSession;
 import quizzer.model.AngemeldeterBenutzer;
 
 import java.util.List;
 
 public interface AngemeldeterBenutzerService {
-    AngemeldeterBenutzer saveAngemeldeterBenutzer(AngemeldeterBenutzer benutzer);
+    void saveAngemeldeterBenutzer(AngemeldeterBenutzer benutzer);
     AngemeldeterBenutzer getAngemeldeterBenutzerById(Long id);
     AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername);
     List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer();
@@ -14,5 +15,5 @@ public interface AngemeldeterBenutzerService {
     AngemeldeterBenutzer getLoggedInBenutzer();
     boolean login(AngemeldeterBenutzer benutzer, String password);
     void logout();
-    boolean isLoggedIn();
+    boolean isLoggedIn(HttpSession session);
 }
