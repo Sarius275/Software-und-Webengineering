@@ -16,6 +16,10 @@ public class StatistikController {
     @Autowired
     private StatistikService statistikService;
 
+    public StatistikController(StatistikService statistikService) {
+        this.statistikService = statistikService;
+    }
+
     // Zeigt alle Statistiken eines bestimmten Benutzers
     @GetMapping("/statistik")
     public String showStatistiken(

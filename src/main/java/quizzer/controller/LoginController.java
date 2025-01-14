@@ -13,7 +13,11 @@ import quizzer.service.AngemeldeterBenutzerService;
 public class LoginController {
 
     @Autowired
-    AngemeldeterBenutzerService AngemeldeterBenutzerService;
+    AngemeldeterBenutzerService angemeldeterBenutzerService;
+
+    public LoginController(AngemeldeterBenutzerService angemeldeterBenutzerService) {
+        this.angemeldeterBenutzerService = angemeldeterBenutzerService;
+    }
 
     @GetMapping("/login")
     public String showLogin() {
@@ -22,7 +26,7 @@ public class LoginController {
 
     @PostMapping("/login")
     public String login(@RequestParam String benutzername, @RequestParam String password, Model model) {
-        if (AngemeldeterBenutzerService.login(AngemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
+        if (angemeldeterBenutzerService.login(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
             return "redirect:/";
         } else {
             model.addAttribute("error", "Invalid credentials");

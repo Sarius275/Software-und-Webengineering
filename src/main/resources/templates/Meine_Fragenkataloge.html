@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a th:href="@{/startseite}">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
         <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
@@ -33,18 +33,19 @@
     </div>
     <div class="container">
         <ul>
-            <li>
-                <b>Allgemeinwissen</b>
-                <button class="save-btn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Ansehen</button>
-            </li>
-            <li>
-                <b>Mathematik</b>
-                <button class="save-btn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Ansehen</button>
+            <li th:each="katalog : ${fragenkataloge}">
+                <b th:text="${katalog.name}">Fragenkatalog-Name</b>
+                <button class="save-btn"
+                        th:onclick="|window.location.href='@{/fragenkatalog_ansicht}?id=' + ${katalog.id}|">
+                    Ansehen
+                </button>
             </li>
         </ul>
-        <button class="startbtn" th:onclick="|window.location.href='@{/fragenkatalog-ansicht}'|">Neuen Katalog erstellen</button>
+        <button class="startbtn"
+                th:onclick="|window.location.href='@{/fragenkatalog_ansicht}'|">
+            Neuen Katalog erstellen
+        </button>
     </div>
 </div>
-<script src="script.js"></script>
 </body>
 </html>

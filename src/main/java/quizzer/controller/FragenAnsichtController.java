@@ -19,6 +19,10 @@ public class FragenAnsichtController {
     @Autowired
     private FrageService frageService;
 
+    public FragenAnsichtController(FrageService frageService) {
+        this.frageService = frageService;
+    }
+
     @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(
             @RequestParam(value = "id", required = false) Long id,

@@ -17,6 +17,10 @@ public class MultiplayerController {
     @Autowired
     private AngemeldeterBenutzerService angBenutzerService;
 
+    public MultiplayerController(AngemeldeterBenutzerService angBenutzerService) {
+        this.angBenutzerService = angBenutzerService;
+    }
+
     @GetMapping("/multiplayer")
     public String getPlayer2NamePage() {
         return "Multiplayer";
