@@ -2,14 +2,14 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meine Fragen</title>
+    <meta charset="utf-8">
+    <meta name="generator" content="GitLab Pages">
+    <title>Login</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a th:href="@{/startseite}">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
         <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
@@ -36,18 +36,13 @@
     <div class="container">
         <b>Hier sind deine erstellten Fragen:</b>
         <ul>
-            <li>
-                quizzer.model.Frage 1: <em>Was ist die Hauptstadt von Deutschland?</em>
+            <li th:each="frage : ${questions}">
+                <span th:text="'Frage: ' + ${frage.name}"></span>
                 <div>
-                    <button class="save-btn">Bearbeiten</button>
-                    <button class="save-btn">Löschen</button>
-                </div>
-            </li>
-            <li>
-                quizzer.model.Frage 2: <em>2 + 2 = ?</em>
-                <div>
-                    <button class="save-btn">Bearbeiten</button>
-                    <button class="save-btn">Löschen</button>
+                    <button class="save-btn" th:href="@{/FragenAnsicht/{id}(id=${frage.id})}">Bearbeiten</button>
+                    <form th:action="@{/meine_fragen/delete/{id}(id=${frage.id})}" method="post" style="display:inline;">
+                        <button type="submit" class="delete-btn">Löschen</button>
+                    </form>
                 </div>
             </li>
         </ul>

@@ -226,3 +226,555 @@ create global temporary table HTE_statistik(beantwortete_fragen integer, id inte
 org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
 Table "HTE_QUIZ" already exists; SQL statement:
 create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:43:49.817172+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.804018+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.805024+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.806308+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.806308+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.807319+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.807319+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.808318+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:24.809321+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.913905+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.914901+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.914901+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.915931+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.917912+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.918955+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.919914+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:45:27.921327+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.271994+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.271994+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.272990+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.272990+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.273991+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.273991+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.274991+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:50:04.275990+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.111840+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.111840+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.111840+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.112838+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.112838+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.113840+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.113840+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:52:05.114836+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.691051+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.691051+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.692049+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.693049+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.693049+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.694052+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.694052+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 12:55:55.694052+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.505443+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.505443+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.506444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.506444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.506444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.507444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.507444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:21.507444+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.243443+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.244442+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.244442+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.244442+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.245443+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.245443+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.246442+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:02:24.246442+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:07:32.133338+01:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.184276+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.184276+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.185274+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.185274+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.186273+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.186273+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.187275+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:23.187275+01:00 jdbc[13]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.005720+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.006720+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.006720+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.006720+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.007719+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.009720+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.010719+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:12:26.010719+01:00 jdbc[23]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.319451+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.320461+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.320461+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.321460+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.322460+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.322460+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.323461+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:02.323461+01:00 jdbc[33]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.048030+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.049037+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.049037+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.050265+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.050265+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.050265+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.051667+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:21:05.051667+01:00 jdbc[43]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.764380+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.765377+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.766481+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.767482+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.767482+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.768482+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.769487+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:14.770479+01:00 jdbc[53]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.644836+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.644836+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.645837+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.645837+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.646836+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.646836+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.646836+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:47:17.647835+01:00 jdbc[63]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.374924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.374924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.375924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.375924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.376925+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.376925+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.377924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:40.377924+01:00 jdbc[73]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.521875+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.521875+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.522892+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.522892+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.522892+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.523873+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.523873+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:52:43.524872+01:00 jdbc[83]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.242718+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.244005+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.244005+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.245017+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.245017+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.246017+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.247017+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:55:59.248015+01:00 jdbc[93]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.323678+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGENKATALOG" besteht bereits
+Table "HTE_FRAGENKATALOG" already exists; SQL statement:
+create global temporary table HTE_fragenkatalog(ersteller_id integer, id integer, rn_ integer not null, erstellungsdatum timestamp(6), name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.323678+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HT_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HT_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HT_angemeldeter_benutzer(id bigint not null, primary key (id)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.324676+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.324676+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_ANGEMELDETER_BENUTZER" besteht bereits
+Table "HTE_ANGEMELDETER_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_angemeldeter_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), email varchar(255), password varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.325675+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_FRAGE" besteht bereits
+Table "HTE_FRAGE" already exists; SQL statement:
+create global temporary table HTE_frage(id integer, rn_ integer not null, erstellungsdatum timestamp(6), frage varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.325675+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_BENUTZER" besteht bereits
+Table "HTE_BENUTZER" already exists; SQL statement:
+create global temporary table HTE_benutzer(rn_ integer not null, id bigint, benutzername varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.326678+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_STATISTIK" besteht bereits
+Table "HTE_STATISTIK" already exists; SQL statement:
+create global temporary table HTE_statistik(beantwortete_fragen integer, id integer, korrekte_antworten integer, punkte integer, quiz_id integer, rn_ integer not null, benutzer_id bigint, spielzeit timestamp(6), primary key (rn_)) TRANSACTIONAL [42101-232]
+2025-01-14 13:56:02.326678+01:00 jdbc[103]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Tabelle "HTE_QUIZ" besteht bereits
+Table "HTE_QUIZ" already exists; SQL statement:
+create global temporary table HTE_quiz(fragenkatalog_id integer, id integer, punkte integer, rn_ integer not null, name varchar(255), primary key (rn_)) TRANSACTIONAL [42101-232]

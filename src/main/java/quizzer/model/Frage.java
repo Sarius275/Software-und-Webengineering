@@ -24,6 +24,7 @@ public class Frage {
     private String frage;
 
     // Antworten als Liste da Array nicht funktionieren will ...
+    @Getter
     @ElementCollection
     private List<String> antworten;
 
@@ -41,4 +42,5 @@ public class Frage {
             this.antworten = antworten;
         }
     }
+
 }
