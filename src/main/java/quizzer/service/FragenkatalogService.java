@@ -12,8 +12,6 @@ public interface FragenkatalogService {
 
     Fragenkatalog getFragenkatalogById(Long id);
 
-    Fragenkatalog getFragenkatalogByName(String name);
-
     List<Fragenkatalog> getAllFragenkataloge();
 
     void deleteFragenkatalog(Long id);

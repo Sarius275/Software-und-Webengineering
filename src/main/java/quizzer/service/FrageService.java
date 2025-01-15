@@ -17,5 +17,5 @@ public interface FrageService {
     List<Frage> getAlleFragen();
 
     @Transactional
-    void loescheFrage(long id);
+    void loescheFrage(Long id);
 }

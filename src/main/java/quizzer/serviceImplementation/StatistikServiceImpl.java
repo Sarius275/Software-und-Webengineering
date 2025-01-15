@@ -3,8 +3,6 @@ package quizzer.serviceImplementation;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import quizzer.model.Benutzer;
-import quizzer.model.Quiz;
 import quizzer.model.Statistik;
 import quizzer.repository.StatistikRepository;
 import quizzer.service.StatistikService;

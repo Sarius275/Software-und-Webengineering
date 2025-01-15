@@ -55,6 +55,10 @@ public class Fragenkatalog_AnsichtController {
         }
 
         Fragenkatalog fragenkatalog = fragenkatalogService.getFragenkatalogById(katalogId);
+        if (!fragenkatalog.getAngemeldeterBenutzer().equals(httpSession.getAttribute("AngemeldeterBenutzer"))) {
+            model.addAttribute("error", "Der angemeldete Benutzer ist nicht Eigentümer dieses Fragenkatalogs.");
+            return "redirect:/meine_fragenkataloge";
+        }
         fragenkatalogService.removeFrageFromFragenkatalog(katalogId, frageId);
         fragenkatalogService.saveFragenkatalog(fragenkatalog);
         return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
@@ -63,12 +67,13 @@ public class Fragenkatalog_AnsichtController {
     @PostMapping("/fragenkatalog_speichern")
     public String saveFragenkatalog(@RequestParam(value = "id", required = false) Long fragenkatalogId,
                                     @RequestParam(value = "name") String katalogName,
-                                    Model model) {
+                                    Model model, HttpSession session) {
         // Überprüfung, ob ein Katalog mit der ID existiert
         Fragenkatalog fragenkatalog;
         if (fragenkatalogId != null) {
             // Bestehenden Fragenkatalog laden
             fragenkatalog = fragenkatalogService.getFragenkatalogById(fragenkatalogId);
+
             if (fragenkatalog == null) {
                 // Falls kein Katalog mit der übergebenen ID existiert
                 model.addAttribute("errorMessage", "Fragenkatalog konnte nicht gefunden werden.");
@@ -80,6 +85,7 @@ public class Fragenkatalog_AnsichtController {
             // Neuen Fragenkatalog erstellen
             fragenkatalog = new Fragenkatalog();
             fragenkatalog.setName(katalogName);
+            fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
         }
 
         // Speichervorgang
