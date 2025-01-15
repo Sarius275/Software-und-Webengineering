@@ -10,12 +10,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Fragenkatalog;
+import quizzer.service.FrageService;
 import quizzer.service.FragenkatalogService;
 
 @Controller
 public class Fragenkatalog_AnsichtController {
     @Autowired
     private FragenkatalogService fragenkatalogService;
+    @Autowired
+    private FrageService frageService;
 
     @GetMapping("/fragenkatalog_ansicht")
     public String fragenkatalogAnsicht(@RequestParam(value = "id", required = false) Long id, Model model, HttpSession httpSession) {
@@ -46,11 +49,8 @@ public class Fragenkatalog_AnsichtController {
             return "redirect:/?error=userNotFound";
         }
         Fragenkatalog fragenkatalog = fragenkatalogService.getFragenkatalogById(katalogId);
-        if (fragenkatalog != null && fragenkatalog.getAngemeldeterBenutzer().equals(benutzer)) {
-            fragenkatalogService.addFrageToFragenkatalog(katalogId, frageId);
-        } else {
-            model.addAttribute("error", "Sie haben keine Berechtigung, diesen Fragenkatalog zu bearbeiten.");
-        }
+        fragenkatalogService.addFrageToFragenkatalog(katalogId, frageId);
+        fragenkatalogService.saveFragenkatalog(fragenkatalog);
         return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
     }
 
@@ -63,12 +63,8 @@ public class Fragenkatalog_AnsichtController {
         }
 
         Fragenkatalog fragenkatalog = fragenkatalogService.getFragenkatalogById(katalogId);
-        if (fragenkatalog != null && fragenkatalog.getAngemeldeterBenutzer().equals(benutzer)) {
-            fragenkatalogService.removeFrageFromFragenkatalog(katalogId, frageId);
-        } else {
-            model.addAttribute("error", "Sie haben keine Berechtigung, diesen Fragenkatalog zu bearbeiten.");
-        }
-
+        fragenkatalogService.removeFrageFromFragenkatalog(katalogId, frageId);
+        fragenkatalogService.saveFragenkatalog(fragenkatalog);
         return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
     }
 
