@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Frage;
@@ -38,8 +39,8 @@ public class MeineFragenController {
         return "Meine_Fragen";
     }
 
-    @PostMapping("/frage_loeschen")
-    public String frageLoeschen(long id) {
+    @PostMapping("/meine_fragen/delete/{id}")
+    public String frageLoeschen(@PathVariable long id) {
         // Frage löschen
         frageService.loescheFrage(id);
         return "redirect:/meine_fragen";
