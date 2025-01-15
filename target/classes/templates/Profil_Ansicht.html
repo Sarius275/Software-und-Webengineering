@@ -52,6 +52,12 @@
         </form>
     </div>
 
+    <!-- Benutzer löschen -->
+    <form th:action="@{/benutzer/delete}" method="post" style="margin-bottom: 1rem;">
+        <input type="hidden" name="benutzerId" th:value="${benutzer.id}">
+        <button type="submit" class="startbtn deletebtn">Benutzer löschen</button>
+    </form>
+
     <!-- Zurück zur Startseite -->
     <button class="startbtn beenden" th:onclick="|window.location.href='@{/}'|">Zurück zur Startseite</button>
 </div>
