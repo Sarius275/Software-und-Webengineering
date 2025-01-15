@@ -58,4 +58,10 @@ public class ProfilController {
 
         return "redirect:/profil_ansicht";
     }
+
+    @PostMapping("/benutzer/delete")
+    public String deleteBenutzer(@RequestParam Long benutzerId) {
+        angemeldeterBenutzerService.deleteAngemeldeterBenutzer(benutzerId); // Benutzer löschen
+        return "redirect:/"; // Weiterleitung zur Startseite
+    }
 }
