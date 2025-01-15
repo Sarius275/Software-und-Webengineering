@@ -1,4 +1,4 @@
-//Simon
+//Simon & Erik
 package quizzer.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,6 +7,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.AngemeldeterBenutzer;
 import quizzer.service.AngemeldeterBenutzerService;
 
 @Controller
@@ -26,12 +27,21 @@ public class LoginController {
 
     @PostMapping("/login")
     public String login(@RequestParam String benutzername, @RequestParam String password, Model model) {
-        if (angemeldeterBenutzerService.login(angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername), password)) {
-            return "redirect:/";
-        } else {
-            model.addAttribute("error", "Invalid credentials");
+        System.out.println("Login attempt for: " + benutzername);
+        AngemeldeterBenutzer benutzer = angemeldeterBenutzerService.getAngemeldeterBenutzerByBenutzername(benutzername);
+        if (benutzer == null) {
+            System.out.println("Benutzer nicht gefunden.");
+            model.addAttribute("error", "Ungültige Anmeldedaten");
             return "Login";
         }
+        if (!angemeldeterBenutzerService.authenticate(benutzer, password)) {
+            System.out.println("Passwort falsch.");
+            model.addAttribute("error", "Ungültige Anmeldedaten");
+            return "Login";
+        }
+        System.out.println("Login erfolgreich.");
+        angemeldeterBenutzerService.login(benutzer, password);
+        return "redirect:/";
     }
 
 }

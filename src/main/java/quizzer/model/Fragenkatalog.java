@@ -1,4 +1,3 @@
-//Simon
 package quizzer.model;
 
 import jakarta.persistence.*;
@@ -8,7 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -24,35 +22,24 @@ public class Fragenkatalog {
 
     private String name;
 
-    private int erstellerId;
+    @ManyToOne
+    private AngemeldeterBenutzer angemeldeterBenutzer;
 
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
     private LocalDateTime erstellungsdatum;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    @JoinColumn(name = "fragenkatalog_id")
-    private List<Frage> fragen = new ArrayList<>();
+    @ManyToMany(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH}, mappedBy = "fragenkatalog")
+    private List<Frage> fragen;
 
-    /**
-     * Setze das aktuelle Datum und die Uhrzeit als Erstellungsdatum
-     */
     @PrePersist
     public void setErstellungsdatum() {
         this.erstellungsdatum = LocalDateTime.now();
     }
 
-    /**
-     * Methode zum Hinzufügen von Fragen
-     * @param frage
-     */
     public void addFrage(Frage frage) {
         this.fragen.add(frage);
     }
 
-    /**
-     * Methode zum Entfernen von Fragen
-     * @param frage
-     */
     public void removeFrage(Frage frage) {
         this.fragen.remove(frage);
     }

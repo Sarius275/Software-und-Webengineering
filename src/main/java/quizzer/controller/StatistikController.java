@@ -1,10 +1,12 @@
+//Simon
 package quizzer.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.Benutzer;
 import quizzer.model.Statistik;
 import quizzer.service.StatistikService;
 
@@ -23,15 +25,15 @@ public class StatistikController {
     // Zeigt alle Statistiken eines bestimmten Benutzers
     @GetMapping("/statistik")
     public String showStatistiken(
-            @RequestParam(value = "benutzerId", required = false) Long benutzerId, // Benutzer-ID als Parameter
-            Model model) {
+            Model model, HttpSession httpSession) {
 
-        if (benutzerId == null) {
+        Benutzer benutzer = (Benutzer) httpSession.getAttribute("AngemeldeterBenutzer");
+        if (benutzer == null) {
             model.addAttribute("error", "Ungültige Benutzer-ID");
-            return "redirect:/?error=missingId";
+            return "redirect:/?error=userNotFound";
         }
         // Alle Statistiken für den angegebenen Benutzer abrufen
-        List<Statistik> statistiken = statistikService.getStatistikenByBenutzerId(benutzerId);
+        List<Statistik> statistiken = statistikService.getStatistikenByBenutzerId(benutzer.getId());
 
         if (statistiken.isEmpty()) {
             model.addAttribute("message", "Keine Statistiken gefunden.");

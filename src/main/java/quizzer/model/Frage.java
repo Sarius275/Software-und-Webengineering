@@ -1,8 +1,6 @@
-//Simon
 package quizzer.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,7 +12,6 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Frage {
 
     @Id
@@ -23,9 +20,14 @@ public class Frage {
 
     private String frage;
 
-    // Antworten als Liste da Array nicht funktionieren will ...
-    @Getter
+    @ManyToMany(mappedBy = "fragenkatalog")
+    private List<Fragenkatalog> fragenkatalog;
+
+    @ManyToOne
+    private AngemeldeterBenutzer angemeldeterBenutzer;
+
     @ElementCollection
+    @Getter
     private List<String> antworten;
 
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
@@ -36,11 +38,9 @@ public class Frage {
         this.erstellungsdatum = LocalDateTime.now();
     }
 
-
     public void setAntworten(List<String> antworten) {
         if (antworten != null && antworten.size() >= 1) {
             this.antworten = antworten;
         }
     }
-
 }

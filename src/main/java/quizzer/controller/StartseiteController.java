@@ -1,4 +1,4 @@
-//Simon
+//Simon & Erik
 package quizzer.controller;
 
 import jakarta.servlet.http.HttpSession;
@@ -17,12 +17,10 @@ public class StartseiteController {
     @GetMapping("/")
     public String showStartseite(HttpSession session, @RequestParam(value = "error", required = false) String error, Model model) {
         // Überprüfen, ob ein Benutzer bereits in der Sitzung gespeichert ist
-        if ("missingId".equals(error)) {
-            model.addAttribute("errorMessage", "Benutzer-ID fehlt. Bitte melden Sie sich an.");
-        } else if ("userNotFound".equals(error)) {
+        if ("userNotFound".equals(error)) {
             model.addAttribute("errorMessage", "Benutzer wurde nicht gefunden.");
         }
-        if (session.getAttribute("benutzer") == null) {
+        if (session.getAttribute("AngemeldeterBenutzer") == null) {
             // Wenn kein Benutzer in der Sitzung ist, erstelle einen Gast-Benutzer
             Gast gast = new Gast();
             gast.setBenutzername("Gast");

@@ -14,7 +14,7 @@ import lombok.Setter;
 public abstract class Benutzer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
     @Column(unique = true)

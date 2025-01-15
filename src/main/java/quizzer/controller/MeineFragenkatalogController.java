@@ -1,10 +1,12 @@
-// Simon
+// Simon & Erik
 package quizzer.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.AngemeldeterBenutzer;
 import quizzer.service.FragenkatalogService;
 import quizzer.model.Fragenkatalog;
 
@@ -20,11 +22,13 @@ public class MeineFragenkatalogController {
     }
 
     @GetMapping("/meine_fragenkataloge")
-    public String meineFragenkataloge(@RequestParam(value = "benutzerId", required = false) Long benutzerId, Model model) {
+    public String meineFragenkataloge(Model model, HttpSession httpSession) {
 
-        if (benutzerId == null) {
-            model.addAttribute("error", "Ungültige Benutzer-ID");
-            return "redirect:/?error=missingId";
+        AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
+
+        if (benutzer == null) {
+            model.addAttribute("error", "Benutzer wurde nicht gefunden.");
+            return "redirect:/?error=userNotFound";
         }
 
         List<Fragenkatalog> fragenkataloge = fragenkatalogService.getAllFragenkataloge();
