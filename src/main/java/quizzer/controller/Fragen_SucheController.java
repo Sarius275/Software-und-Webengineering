@@ -22,7 +22,7 @@ public class Fragen_SucheController {
     private FragenkatalogService fragenkatalogService;
 
     @GetMapping("/frage_zu_katalog_auswaehlen")
-    public String frageZuKatalogAuswaehlen(@RequestParam("katalogId") Long katalogId, Model model) {
+    public String frageZuKatalogAuswaehlen(@RequestParam("fragenkatalogId") Long katalogId, Model model) {
         // Alle Fragen aus der Datenbank laden
         List<Frage> alleFragen = frageService.getAlleFragen();
 
@@ -30,7 +30,7 @@ public class Fragen_SucheController {
         model.addAttribute("alleFragen", alleFragen);
         model.addAttribute("katalogId", katalogId);
 
-        return "frage_zu_katalog_auswaehlen";
+        return "Fragen_Suche";
     }
 
     @PostMapping("/frage_hinzufuegen")
@@ -38,8 +38,9 @@ public class Fragen_SucheController {
                                           @RequestParam("frageId") Long frageId) {
         // Frage zu einem Katalog hinzufügen
         fragenkatalogService.addFrageToFragenkatalog(katalogId, frageId);
+        fragenkatalogService.saveFragenkatalog(fragenkatalogService.getFragenkatalogById(katalogId));
 
         // Zurück zur Detailansicht des Katalogs
-        return "redirect:/fragenkatalog_ansicht?katalogId=" + katalogId;
+        return "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + katalogId;
     }
 }

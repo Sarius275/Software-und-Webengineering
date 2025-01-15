@@ -35,13 +35,13 @@
     </div>
     <div class="container">
         <ul>
-            <li th:each="katalog : ${fragenkataloge}">
-                <b th:text="${katalog.name}">Fragenkatalog-Name</b>
+            <li th:each="fragenkatalog : ${fragenkataloge}">
+                <b th:text="${fragenkatalog.name}">Fragenkatalog-Name</b>
                 <button class="save-btn"
-                        th:onclick="|window.location.href='@{/fragenkatalog_ansicht}?id=' + ${katalog.id}|">
+                        th:onclick="|window.location.href='@{/fragenkatalog_ansicht}?id=' + ${fragenkatalog.id}|">
                     Bearbeiten
                 </button>
-                <form th:action="@{/meine_fragenkataloge/delete/{id}(id=${katalog.id})}" method="post" style="display:inline;">
+                <form th:action="@{/meine_fragenkataloge/delete/{id}(id=${fragenkatalog.id})}" method="post" style="display:inline;">
                     <button type="submit" class="delete-btn">Löschen</button>
                 </form>
             </li>

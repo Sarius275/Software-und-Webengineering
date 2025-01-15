@@ -33,8 +33,8 @@ public class FragenAnsichtController {
     @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(
             @RequestParam(value = "id", required = false) Long id,
-            Model model, HttpSession httpSession) {
-
+            Model model, HttpSession httpSession, @RequestParam(value = "fragenkatalogId") Long katalogId) {
+        model.addAttribute("fragenkatalogId", katalogId);
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
 
         if (benutzer == null) {
@@ -95,7 +95,7 @@ public class FragenAnsichtController {
 
         // Rückleitung
         if (fragenkatalogId != null) {
-            return "redirect:/fragenkatalog_ansicht?katalogId=" + fragenkatalogId;
+            return "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + fragenkatalogId;
         }
         return "redirect:/meine_fragen";
     }

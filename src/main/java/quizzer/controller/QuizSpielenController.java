@@ -34,7 +34,7 @@ public class QuizSpielenController {
     @PostMapping("/quiz_spielen")
     public String startQuiz(
             @RequestParam("spielmodus") String spielmodus,
-            @RequestParam("katalogId") long katalogId,  // Benutzer-ID als Parameter
+            @RequestParam("fragenkatalogId") long katalogId,  // Benutzer-ID als Parameter
             Model model, HttpSession httpSession) {
 
         // Fragenkatalog abrufen

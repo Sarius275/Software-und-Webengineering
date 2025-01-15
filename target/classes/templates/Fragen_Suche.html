@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Frage zu Katalog hinzufügen</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo"><a href="/">Quizzer</a></div>
+    <div class="menu">
+        <a href="/meine_fragenkataloge">Meine Fragenkataloge</a>
+        <a href="/meine_fragen">Meine Fragen</a>
+        <a href="/login">Login</a>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Frage zu Katalog hinzufügen</h1>
+
+    <!-- Button, um eine neue Frage zu erstellen -->
+    <div class="new-question">
+        <button type="button" th:onclick="'window.location.href=\'/fragen_ansicht?fragenkatalogId=' + ${fragenkatalogId} '\''">
+            Neue Frage erstellen
+        </button>
+    </div>
+
+    <!-- Liste aller Fragen -->
+    <form action="/frage_hinzufuegen" method="post">
+        <input type="hidden" name="fragenkatalogId" th:value="${fragenkatalogId}">
+        <select name="frageId" required>
+            <option value="" disabled selected>Bitte auswählen</option>
+            <option th:each="frage : ${alleFragen}" th:value="${frage.id}" th:text="${frage.frage}"></option>
+        </select>
+        <button type="submit">Hinzufügen</button>
+    </form>
+
+    <!-- Abbrechen-Button -->
+    <div class="controls">
+        <!-- Abbrechen-Link -->
+        <a th:href="@{/fragenkatalog_ansicht(fragenkatalogId=${fragenkatalogId})}" class="cancel-btn">Abbrechen</a>
+    </div>
+</div>
+
+</body>
+</html>

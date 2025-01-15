@@ -42,20 +42,12 @@ public class Fragenkatalog_AnsichtController {
     }
 
     @GetMapping("/frage_hinzufuegen")
-    public String addFrageToFragenkatalog(@RequestParam("katalogId") Long katalogId, @RequestParam("frageId") Long frageId, Model model, HttpSession httpSession) {
-        AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
-        if (benutzer == null) {
-            model.addAttribute("error", "Benutzer wurde nicht gefunden.");
-            return "redirect:/?error=userNotFound";
-        }
-        Fragenkatalog fragenkatalog = fragenkatalogService.getFragenkatalogById(katalogId);
-        fragenkatalogService.addFrageToFragenkatalog(katalogId, frageId);
-        fragenkatalogService.saveFragenkatalog(fragenkatalog);
-        return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
+    public String addFrageToFragenkatalog(@RequestParam("fragenkatalogId") Long katalogId) {
+        return "redirect:/frage_zu_katalog_auswaehlen?id=" + katalogId;
     }
 
     @GetMapping("/frage_entfernen")
-    public String removeFrageFromFragenkatalog(@RequestParam("katalogId") Long katalogId, @RequestParam("frageId") Long frageId, Model model, HttpSession httpSession) {
+    public String removeFrageFromFragenkatalog(@RequestParam("fragenkatalogId") Long katalogId, @RequestParam("frageId") Long frageId, Model model, HttpSession httpSession) {
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
         if (benutzer == null) {
             model.addAttribute("error", "Benutzer wurde nicht gefunden.");
