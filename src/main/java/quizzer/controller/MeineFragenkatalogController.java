@@ -4,6 +4,7 @@ package quizzer.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.service.FragenkatalogService;
 import quizzer.model.Fragenkatalog;
 
@@ -19,7 +20,13 @@ public class MeineFragenkatalogController {
     }
 
     @GetMapping("/meine_fragenkataloge")
-    public String meineFragenkataloge(Model model) {
+    public String meineFragenkataloge(@RequestParam(value = "benutzerId", required = false) Long benutzerId, Model model) {
+
+        if (benutzerId == null) {
+            model.addAttribute("error", "Ungültige Benutzer-ID");
+            return "redirect:/?error=missingId";
+        }
+
         List<Fragenkatalog> fragenkataloge = fragenkatalogService.getAllFragenkataloge();
         model.addAttribute("fragenkataloge", fragenkataloge);
         return "Meine_Fragenkataloge";

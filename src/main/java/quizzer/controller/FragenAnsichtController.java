@@ -26,7 +26,13 @@ public class FragenAnsichtController {
     @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(
             @RequestParam(value = "id", required = false) Long id,
+            @RequestParam(value = "benutzerId", required = false) Long benutzerId,
             Model model) {
+
+        if (benutzerId == null) {
+            model.addAttribute("error", "Ungültige Benutzer-ID");
+            return "redirect:/?error=missingId";
+        }
 
         Frage frage;
         if (id != null) {

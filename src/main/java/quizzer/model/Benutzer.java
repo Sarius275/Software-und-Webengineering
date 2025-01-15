@@ -17,6 +17,7 @@ public abstract class Benutzer {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private long id;
 
+    @Column(unique = true)
     private String benutzername;
 
     public Benutzer(String benutzername) {

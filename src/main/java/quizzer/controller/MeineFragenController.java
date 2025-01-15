@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.Frage;
 import quizzer.service.FrageService;
 
@@ -21,7 +22,12 @@ public class MeineFragenController {
     }
 
     @GetMapping("/meine_fragen")
-    public String meineFragen(Model model) {
+    public String meineFragen(@RequestParam(value = "benutzerId", required = false) Long benutzerId, Model model) {
+
+        if (benutzerId == null) {
+            model.addAttribute("error", "Ungültige Benutzer-ID");
+            return "redirect:/?error=missingId";
+        }
         // Alle Fragen aus der Datenbank abrufen
         List<Frage> fragen = frageService.getAlleFragen();
         model.addAttribute("fragen", fragen);
