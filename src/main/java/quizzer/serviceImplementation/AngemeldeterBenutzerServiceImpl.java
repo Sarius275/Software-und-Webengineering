@@ -1,3 +1,4 @@
+//Erik & Simon
 package quizzer.serviceImplementation;
 
 import jakarta.servlet.http.HttpSession;
@@ -15,7 +16,7 @@ import java.util.stream.StreamSupport;
 @Service
 public class AngemeldeterBenutzerServiceImpl implements AngemeldeterBenutzerService {
 
-    private static final String SESSION_USER_KEY = "angemeldeterBenutzer";
+    private static final String SESSION_USER_KEY = "AngemeldeterBenutzer";
 
     @Autowired
     private AngemeldeterBenutzerRepository angemeldeterBenutzerRepository;
@@ -41,9 +42,13 @@ public class AngemeldeterBenutzerServiceImpl implements AngemeldeterBenutzerServ
     }
 
     @Override
-    public AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername) {
-        return angemeldeterBenutzerRepository.findByBenutzername(benutzername);
+public AngemeldeterBenutzer getAngemeldeterBenutzerByBenutzername(String benutzername) {
+    AngemeldeterBenutzer benutzer = angemeldeterBenutzerRepository.findByBenutzername(benutzername);
+    if (benutzer == null) {
+        throw new IllegalArgumentException("Benutzer mit Benutzername '" + benutzername + "' existiert nicht.");
     }
+    return benutzer;
+}
 
     @Override
     public List<AngemeldeterBenutzer> getAllAngemeldeteBenutzer() {

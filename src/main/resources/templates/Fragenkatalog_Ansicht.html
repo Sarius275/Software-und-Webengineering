@@ -7,7 +7,7 @@
 </head>
 <body>
 <div class="navbar">
-    <div class="logo"><a th:href="@{/startseite}">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
         <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
@@ -27,15 +27,12 @@
     <h1 th:if="${fragenkatalog.id == null}">Neuen Fragenkatalog erstellen</h1>
 
     <form th:action="@{/fragenkatalog_speichern}" method="post">
-        <!-- Verstecktes Feld für die Katalog-ID -->
         <input type="hidden" th:if="${fragenkatalog.id != null}" name="id" th:value="${fragenkatalog.id}" />
 
-        <!-- Name des Fragenkatalogs -->
         <label for="name">Name des Fragenkatalogs:</label>
         <input type="text" id="name" name="name" th:placeholder="'Name eingeben...'"
                th:value="${fragenkatalog.name}" class="text-input"/>
 
-        <!-- Fragen hinzufügen -->
         <div class="actions">
             <button type="button" class="addQstnbtn"
                     th:onclick="|window.location.href='@{/fragen_ansicht}?katalogId=${fragenkatalog.id}'|">
@@ -43,7 +40,6 @@
             </button>
         </div>
 
-        <!-- Liste der Fragen -->
         <div class="questions-list">
             <h2>Fragen im Katalog:</h2>
             <ul>
@@ -57,7 +53,6 @@
             </ul>
         </div>
 
-        <!-- Speichern- und Abbrechen-Buttons -->
         <div class="controls">
             <button type="submit" class="save-btn">Speichern</button>
             <button type="button" class="cancel-btn" th:onclick="|window.location.href='@{/meine_fragenkataloge}'|">Abbrechen</button>

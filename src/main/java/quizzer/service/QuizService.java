@@ -1,3 +1,4 @@
+//Simon und Erik
 package quizzer.service;
 
 import quizzer.model.Fragenkatalog;
@@ -11,12 +12,12 @@ public interface QuizService {
 
     Quiz saveQuiz(Quiz quiz);
 
-    Quiz getQuizById(int id);
+    Quiz getQuizById(long id);
 
-    void updateQuizPunkte(int quizId, int punkte);
+    void updateQuizPunkte(long quizId, int punkte);
 
     // Diese Methode erstellt eine Statistik für ein abgeschlossenes Quiz und speichert sie.
-    Statistik createStatistikForQuiz(int quizId, int punkte, int beantworteteFragen, int korrekteAntworten, Benutzer benutzer);
+    Statistik createStatistikForQuiz(long quizId, int punkte, int beantworteteFragen, int korrekteAntworten, Benutzer benutzer);
 
     void startQuiz(Fragenkatalog fragenkatalog);
 

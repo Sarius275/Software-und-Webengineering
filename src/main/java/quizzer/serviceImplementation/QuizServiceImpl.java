@@ -27,12 +27,12 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
-    public Quiz getQuizById(int id) {
+    public Quiz getQuizById(long id) {
         return quizRepository.findById(id).orElse(null);
     }
 
     @Override
-    public void updateQuizPunkte(int quizId, int punkte) {
+    public void updateQuizPunkte(long quizId, int punkte) {
         Quiz quiz = getQuizById(quizId);
         if (quiz != null) {
             quiz.setPunkte(punkte);
@@ -41,7 +41,7 @@ public class QuizServiceImpl implements QuizService {
     }
 
     @Override
-    public Statistik createStatistikForQuiz(int quizId, int punkte, int beantworteteFragen, int korrekteAntworten, Benutzer benutzer) {
+    public Statistik createStatistikForQuiz(long quizId, int punkte, int beantworteteFragen, int korrekteAntworten, Benutzer benutzer) {
         Quiz quiz = getQuizById(quizId);
         if (quiz != null) {
             Statistik statistik = new Statistik();

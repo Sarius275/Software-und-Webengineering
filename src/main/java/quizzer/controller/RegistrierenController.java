@@ -9,18 +9,15 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.AngemeldeterBenutzer;
 import quizzer.service.AngemeldeterBenutzerService;
-import quizzer.service.BenutzerService;
 
 @Controller
 public class RegistrierenController {
 
     @Autowired
-    private BenutzerService benutzerService;
-    @Autowired
     private AngemeldeterBenutzerService angemeldeterBenutzerService;
 
-    public RegistrierenController(BenutzerService benutzerService) {
-        this.benutzerService = benutzerService;
+    public RegistrierenController(AngemeldeterBenutzerService angemeldeterbenutzerService) {
+        this.angemeldeterBenutzerService = angemeldeterbenutzerService;
     }
 
     @GetMapping("/registrieren")
@@ -36,7 +33,7 @@ public class RegistrierenController {
             Model model) {
 
         // Überprüfen, ob der Benutzername bereits existiert
-        if (benutzerService.existsBenutzerByBenutzername(benutzername)) {
+        if (angemeldeterBenutzerService.getAllAngemeldeteBenutzer().stream().anyMatch(b -> b.getBenutzername().equals(benutzername))) {
             model.addAttribute("error", "Der Benutzername ist bereits vergeben.");
             return "Registrieren";
         }

@@ -9,9 +9,9 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface StatistikRepository extends CrudRepository<Statistik, Integer> {
+public interface StatistikRepository extends CrudRepository<Statistik, Long> {
     List<Statistik> findByQuizId(long quizId);
     List<Statistik> findByBenutzerId(long benutzerId);
     List<Statistik> findByBenutzerIdAndQuizId(long benutzerId, long quizId);
-    List<Quiz> findByPunkteGreaterThan(long punkte);
+    List<Statistik> findByPunkteGreaterThan(long punkte);
 }

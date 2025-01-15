@@ -1,9 +1,10 @@
+<!--Omar-->
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8">
     <meta name="generator" content="GitLab Pages">
-    <title>Login</title>
+    <title>Meine Fragenkataloge</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -38,8 +39,11 @@
                 <b th:text="${katalog.name}">Fragenkatalog-Name</b>
                 <button class="save-btn"
                         th:onclick="|window.location.href='@{/fragenkatalog_ansicht}?id=' + ${katalog.id}|">
-                    Ansehen
+                    Bearbeiten
                 </button>
+                <form th:action="@{/meine_fragenkataloge/delete/{id}(id=${katalog.id})}" method="post" style="display:inline;">
+                    <button type="submit" class="delete-btn">Löschen</button>
+                </form>
             </li>
         </ul>
         <button class="startbtn"
