@@ -1,10 +1,8 @@
-<!-- Erik -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Fragenkatalog Ansicht</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -24,18 +22,42 @@
     </div>
 </div>
 
-<div class="containerAlt2">
-    <input type="text" id="name" placeholder="Name des Fragenkataloges" class="answer-box">
+<div class="container">
+    <h1 th:if="${fragenkatalog.id != null}">Fragenkatalog bearbeiten</h1>
+    <h1 th:if="${fragenkatalog.id == null}">Neuen Fragenkatalog erstellen</h1>
 
-    <div class="Katalog-actions">
-        <button type="submit" class="addQstnbtn">quizzer.model.Frage hinzufügen</button>
-        <button type="button" class="bgnPlaybtn" onclick="window.location.href='Quiz_spielen.html'">Spiel beginnen
-        </button>
-    </div>
+    <form th:action="@{/fragenkatalog_speichern}" method="post">
+        <input type="hidden" th:if="${fragenkatalog.id != null}" name="id" th:value="${fragenkatalog.id}" />
 
-    <div class="container">
-        <b>Hier sollen später die Fragen stehen</b>
-    </div>
+        <label for="name">Name des Fragenkatalogs:</label>
+        <input type="text" id="name" name="name" th:placeholder="'Name eingeben...'"
+               th:value="${fragenkatalog.name}" class="text-input"/>
+
+        <div class="actions">
+            <button type="button" class="addQstnbtn"
+                    th:onclick="|window.location.href='@{/fragen_ansicht}?katalogId=${fragenkatalog.id}'|">
+                Frage hinzufügen
+            </button>
+        </div>
+
+        <div class="questions-list">
+            <h2>Fragen im Katalog:</h2>
+            <ul>
+                <li th:each="frage : ${fragenkatalog.fragen}">
+                    <span th:text="${frage.frage}"></span>
+                    <button type="button" class="delete-btn"
+                            th:onclick="|window.location.href='@{/frage_entfernen}?katalogId=${fragenkatalog.id}&frageId=${frage.id}'|">
+                        Entfernen
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="controls">
+            <button type="submit" class="save-btn">Speichern</button>
+            <button type="button" class="cancel-btn" th:onclick="|window.location.href='@{/meine_fragenkataloge}'|">Abbrechen</button>
+        </div>
+    </form>
 </div>
 </body>
 </html>

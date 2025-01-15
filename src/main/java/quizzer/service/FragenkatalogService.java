@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface FragenkatalogService {
 
-    Fragenkatalog saveFragenkatalog(Fragenkatalog fragenkatalog);
+    void saveFragenkatalog(Fragenkatalog fragenkatalog);
 
     Fragenkatalog getFragenkatalogById(Long id);
 

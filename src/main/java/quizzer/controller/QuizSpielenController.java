@@ -1,16 +1,14 @@
+//Simon
 package quizzer.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import quizzer.model.Fragenkatalog;
-import quizzer.model.Frage;
-import quizzer.model.Statistik;
-import quizzer.model.Benutzer;
+import quizzer.model.*;
 import quizzer.service.QuizService;
-import quizzer.service.BenutzerService;
 
 import java.util.Collections;
 import java.util.List;
@@ -21,8 +19,9 @@ public class QuizSpielenController {
     @Autowired
     private QuizService quizService;
 
-    @Autowired
-    private BenutzerService benutzerService;
+    public QuizSpielenController(QuizService quizService) {
+        this.quizService = quizService;
+    }
 
     private int currentQuestionIndex = 0;
     private int player1Score = 0;
@@ -35,9 +34,8 @@ public class QuizSpielenController {
     @PostMapping("/quiz_spielen")
     public String startQuiz(
             @RequestParam("spielmodus") String spielmodus,
-            @RequestParam("katalogId") long katalogId,
-            @RequestParam("benutzerId") Long benutzerId,  // Benutzer-ID als Parameter
-            Model model) {
+            @RequestParam("katalogId") long katalogId,  // Benutzer-ID als Parameter
+            Model model, HttpSession httpSession) {
 
         // Fragenkatalog abrufen
         Fragenkatalog katalog = quizService.getFragenkatalogById(katalogId);
@@ -47,11 +45,7 @@ public class QuizSpielenController {
         }
 
         // Benutzer abrufen
-        Benutzer benutzer = benutzerService.getBenutzerById(benutzerId);  // Benutzer-Service für Benutzer abrufen
-        if (benutzer == null) {
-            model.addAttribute("error", "Benutzer nicht gefunden.");
-            return "redirect:/login";
-        }
+        Benutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");  // Benutzer-Service für Benutzer abrufen
 
         // Fragen mischen und vorbereiten
         fragen = katalog.getFragen();
@@ -75,10 +69,10 @@ public class QuizSpielenController {
     @PostMapping("/quiz_beantworten")
     public String processAnswer(
             @RequestParam("answer") String answer,
-            @RequestParam("benutzerId") long benutzerId,  // Benutzer-ID weiterreichen
             @RequestParam("QuizId") int quizId,
-            Model model) {
+            Model model, HttpSession httpSession) {
 
+        Benutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
         Frage currentQuestion = fragen.get(currentQuestionIndex);
         boolean isCorrect = currentQuestion.getAntworten().get(0).equals(answer);  // Antwort prüfen
 
@@ -101,12 +95,14 @@ public class QuizSpielenController {
         // Wenn alle Fragen beantwortet sind, Statistik speichern und zum Ergebnis weiterleiten
         if (currentQuestionIndex >= fragen.size()) {
             // Statistik für das Quiz speichern
-            Statistik statistik = quizService.createStatistikForQuiz(
-                    quizId, player1Score + player2Score, currentQuestionIndex, player1Score + player2Score, benutzerService.getBenutzerById(benutzerId));
-
+            if (benutzer != null) {
+                Statistik statistik = quizService.createStatistikForQuiz(
+                        quizId, player1Score, currentQuestionIndex, player1Score, benutzer);
+                model.addAttribute("statistik", statistik);
+            }
             model.addAttribute("player1Score", player1Score);
             model.addAttribute("player2Score", isMultiplayer ? player2Score : null);
-            model.addAttribute("statistik", statistik);  // Statistik ins Model einfügen
+            // Statistik ins Model einfügen
 
             return "redirect:/quiz_spielende";
         }

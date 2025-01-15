@@ -14,16 +14,14 @@ import lombok.Setter;
 public abstract class Benutzer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
 
+    @Column(unique = true)
     private String benutzername;
 
     public Benutzer(String benutzername) {
         this.benutzername = benutzername;
     }
 
-    public String getName() {
-        return benutzername;
-    }
 }

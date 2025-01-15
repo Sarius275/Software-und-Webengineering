@@ -6,6 +6,6 @@ import org.springframework.stereotype.Repository;
 import quizzer.model.Quiz;
 
 @Repository
-public interface QuizRepository extends CrudRepository<Quiz, Integer> {
+public interface QuizRepository extends CrudRepository<Quiz, Long> {
 
 }

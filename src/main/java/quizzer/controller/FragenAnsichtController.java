@@ -1,17 +1,78 @@
+//Simon & Erik
 package quizzer.controller;
+
+import jakarta.servlet.http.HttpSession;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import quizzer.model.AngemeldeterBenutzer;
+import quizzer.model.Frage;
+import quizzer.service.FrageService;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
 public class FragenAnsichtController {
 
-    @GetMapping("/fragen-ansicht")
-    public String fragenAnsichtPage(Model model) {
-        model.addAttribute("catalogTitle", "Beispiel Fragenkatalog");
-        List<String> questions = List.of("Frage 1: huh?", "Frage 2: where..?");
-        model.addAttribute("questions", questions);
-        return "Fragenkatalog_Ansicht";
+    @Autowired
+    private FrageService frageService;
+
+    public FragenAnsichtController(FrageService frageService) {
+        this.frageService = frageService;
+    }
+
+    @GetMapping("/fragen_ansicht")
+    public String fragenAnsichtPage(
+            @RequestParam(value = "id", required = false) Long id,
+            Model model, HttpSession httpSession) {
+
+        AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
+
+        if (benutzer == null) {
+            model.addAttribute("error", "Benutzer wurde nicht gefunden.");
+            return "redirect:/?error=userNotFound";
+        }
+
+        Frage frage;
+        if (id != null) {
+            // Wenn eine ID übergeben wird, versuche, die Frage aus der Datenbank zu holen
+            frage = frageService.getFrageById(id);
+            if (frage != null && frage.getAntworten() == null) {
+                frage.setAntworten(new ArrayList<>());
+            }
+        } else {
+            // Wenn keine ID übergeben wird, erstelle eine neue, leere Frage
+            frage = new Frage();
+            frage.setAntworten(new ArrayList<>()); // Leere Liste mit 4 Einträgen
+        }
+
+        model.addAttribute("frage", frage != null ? frage : new Frage());
+        return "Fragen_Ansicht";
+    }
+
+    @PostMapping("/fragen_speichern")
+    public String speichernFrage(
+            @RequestParam(value = "id", required = false) Integer id,
+            @RequestParam("frage") String frageText,
+            @RequestParam(value = "antwortA") String antwortA,
+            @RequestParam(value = "antwortB") String antwortB,
+            @RequestParam(value = "antwortC") String antwortC,
+            @RequestParam(value = "antwortD") String antwortD) {
+
+        List<String> antworten = new ArrayList<>();
+        antworten.add(antwortA);  // Erste Antwort ist die richtige
+        antworten.add(antwortB);
+        antworten.add(antwortC);
+        antworten.add(antwortD);
+
+        Frage frage = (id != null) ? frageService.getFrageById(id) : new Frage();
+        frage.setFrage(frageText);
+        frage.setAntworten(antworten);
+        frageService.saveFrage(frage);
+        return "redirect:/meine_fragen";
     }
 }

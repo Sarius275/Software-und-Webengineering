@@ -2,7 +2,6 @@
 package quizzer.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,19 +13,17 @@ import java.util.List;
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 public class Frage {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
-
+    private long id;
     private String frage;
-
-    // Antworten als Liste da Array nicht funktionieren will ...
-    @ElementCollection
+    @ManyToMany(mappedBy = "fragen", fetch = FetchType.EAGER)
+    private List<Fragenkatalog> fragenkatalog;
+    @ManyToOne(fetch = FetchType.EAGER)
+    private AngemeldeterBenutzer angemeldeterBenutzer;
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<String> antworten;
-
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
     private LocalDateTime erstellungsdatum;
 
@@ -34,7 +31,6 @@ public class Frage {
     public void setErstellungsdatum() {
         this.erstellungsdatum = LocalDateTime.now();
     }
-
 
     public void setAntworten(List<String> antworten) {
         if (antworten != null && antworten.size() >= 1) {

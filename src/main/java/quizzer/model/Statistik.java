@@ -18,12 +18,12 @@ public class Statistik {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private int id;
+    private long id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private Quiz quiz; // Verknüpfung mit einem bestimmten Quiz
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "benutzer_id") // Verknüpfung mit der Benutzer-Entity
     private Benutzer benutzer;
 

@@ -1,19 +1,21 @@
 //Simon
 package quizzer.service;
 
+import jakarta.transaction.Transactional;
 import quizzer.model.Frage;
+import quizzer.model.Fragenkatalog;
 
 import java.util.List;
 
 public interface FrageService {
 
-    Frage saveFrage(Frage frage);
+    @Transactional
+    void saveFrage(Frage frage);
 
-    Frage getFrageById(Integer id);
+    Frage getFrageById(long id);
 
-    Frage getFrageByFrage(String frage);
+    List<Frage> getAlleFragen();
 
-    List<Frage> getAllFragen();
-
-    void deleteFrage(Integer id);
+    @Transactional
+    void loescheFrage(long id);
 }
