@@ -1,16 +1,19 @@
 package quizzer.serviceImplementation;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import quizzer.model.Frage;
+import quizzer.model.Fragenkatalog;
 import quizzer.service.FrageService;
 
 import java.util.List;
 
 @Service
 public class FrageServiceImpl implements FrageService {
+    @Transactional
     @Override
-    public Frage saveFrage(Frage frage) {
-        return null;
+    public void saveFrage(Frage frage) {
+
     }
 
     @Override
@@ -23,8 +26,11 @@ public class FrageServiceImpl implements FrageService {
         return List.of();
     }
 
+    @Transactional
     @Override
     public void loescheFrage(long id) {
 
     }
+
+
 }

@@ -15,21 +15,17 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Fragenkatalog {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-
     private String name;
-
-    @ManyToOne
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "fragenkatalog_fragen", joinColumns = @JoinColumn(name = "fragenkatalog_id"), inverseJoinColumns = @JoinColumn(name = "frage_id"))
+    private List<Frage> fragen;
+    @ManyToOne(fetch = FetchType.EAGER)
     private AngemeldeterBenutzer angemeldeterBenutzer;
-
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
     private LocalDateTime erstellungsdatum;
-
-    @ManyToMany(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH}, mappedBy = "fragenkatalog")
-    private List<Frage> fragen;
 
     @PrePersist
     public void setErstellungsdatum() {

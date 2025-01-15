@@ -31,8 +31,8 @@
     <div class="container">
         <p><b>Benutzername:</b> <span th:text="${benutzer.benutzername}"></span></p>
         <p><b>E-Mail:</b> <span th:text="${benutzer.email}"></span></p>
-        <p><b>Erstellte Fragen:</b> <span th:text="${benutzer.fragen.size()}"></span></p>
-        <p><b>Erstellte Fragenkataloge:</b> <span th:text="${benutzer.fragenkataloge.size()}"></span></p>
+        <p><b>Erstellte Fragen:</b> <span th:text="${benutzer.fragen.size() != null ? benutzer.fragen.size() : 0}"></span></p>
+        <p><b>Erstellte Fragenkataloge:</b> <span th:text="${benutzer.fragenkataloge.size() != null ? benutzer.fragenkataloge.size() : 0}"></span></p>
     </div>
 
     <!-- Formular zum Ändern der E-Mail und des Passworts -->

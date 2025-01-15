@@ -13,23 +13,16 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 public class Frage {
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
-
     private String frage;
-
-    @ManyToMany(mappedBy = "fragenkatalog")
+    @ManyToMany(mappedBy = "fragen", fetch = FetchType.EAGER)
     private List<Fragenkatalog> fragenkatalog;
-
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     private AngemeldeterBenutzer angemeldeterBenutzer;
-
-    @ElementCollection
-    @Getter
+    @ElementCollection(fetch = FetchType.EAGER)
     private List<String> antworten;
-
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
     private LocalDateTime erstellungsdatum;
 

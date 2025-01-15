@@ -35,13 +35,12 @@ public class ProfilController {
     }
 
     @PostMapping("/profil_update")
-    public String updateProfil(
-            @RequestParam("benutzerId") long benutzerId,
+    public String updateProfil(HttpSession httpSession,
             @RequestParam("email") String email,
             @RequestParam("password") String password,
             Model model) {
 
-        AngemeldeterBenutzer benutzer = angemeldeterBenutzerService.getAngemeldeterBenutzerById(benutzerId);
+        AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
         if (benutzer == null) {
             model.addAttribute("error", "Benutzer wurde nicht gefunden.");
             return "redirect:/?error=userNotFound";
@@ -57,6 +56,6 @@ public class ProfilController {
         model.addAttribute("message", "Profil erfolgreich aktualisiert.");
         model.addAttribute("benutzer", benutzer);
 
-        return "Profil_Ansicht";
+        return "redirect:/profil_ansicht";
     }
 }

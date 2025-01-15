@@ -58,10 +58,10 @@ public class FragenAnsichtController {
     public String speichernFrage(
             @RequestParam(value = "id", required = false) Integer id,
             @RequestParam("frage") String frageText,
-            @RequestParam("antwortA") String antwortA,
-            @RequestParam("antwortB") String antwortB,
-            @RequestParam("antwortC") String antwortC,
-            @RequestParam("antwortD") String antwortD) {
+            @RequestParam(value = "antwortA") String antwortA,
+            @RequestParam(value = "antwortB") String antwortB,
+            @RequestParam(value = "antwortC") String antwortC,
+            @RequestParam(value = "antwortD") String antwortD) {
 
         List<String> antworten = new ArrayList<>();
         antworten.add(antwortA);  // Erste Antwort ist die richtige
