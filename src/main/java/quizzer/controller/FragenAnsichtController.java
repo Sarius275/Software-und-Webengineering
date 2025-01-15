@@ -33,8 +33,7 @@ public class FragenAnsichtController {
     @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(
             @RequestParam(value = "id", required = false) Long id,
-            Model model, HttpSession httpSession, @RequestParam(value = "fragenkatalogId") Long katalogId) {
-        model.addAttribute("fragenkatalogId", katalogId);
+            Model model, HttpSession httpSession) {
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
 
         if (benutzer == null) {

@@ -21,9 +21,9 @@
 
     <!-- Button, um eine neue Frage zu erstellen -->
     <div class="new-question">
-        <button type="button" th:onclick="'window.location.href=\'/fragen_ansicht?fragenkatalogId=' + ${fragenkatalogId} '\''">
+        <a class="btn" th:href="@{/fragen_ansicht}">
             Neue Frage erstellen
-        </button>
+        </a>
     </div>
 
     <!-- Liste aller Fragen -->
