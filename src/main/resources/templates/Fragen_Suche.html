@@ -26,13 +26,21 @@
         </a>
     </div>
 
-    <!-- Liste aller Fragen -->
+    <!-- Liste aller Fragen mit Checkboxes -->
     <form action="/frage_hinzufuegen" method="post">
         <input type="hidden" name="fragenkatalogId" th:value="${fragenkatalogId}">
-        <select name="frageId" required>
-            <option value="" disabled selected>Bitte auswählen</option>
-            <option th:each="frage : ${alleFragen}" th:value="${frage.id}" th:text="${frage.frage}"></option>
-        </select>
+
+        <!-- Fragen als Checkliste darstellen -->
+        <div class="questions-list">
+            <div th:each="frage : ${alleFragen}">
+                <label>
+                    <input type="checkbox" name="frageIds" th:value="${frage.id}">
+                    <span th:text="${frage.frage}"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Hinzufügen-Button -->
         <button type="submit">Hinzufügen</button>
     </form>
 

@@ -62,28 +62,27 @@ public class FragenAnsichtController {
     public String speichernFrage(
             @RequestParam(value = "id", required = false) Long id,
             @RequestParam("frage") String frageText,
-            @RequestParam(value = "antwortA") String antwortA,
-            @RequestParam(value = "antwortB") String antwortB,
-            @RequestParam(value = "antwortC") String antwortC,
-            @RequestParam(value = "antwortD") String antwortD,
-            @RequestParam(value = "fragenkatalogId", required = false) Long fragenkatalogId) {
+            @RequestParam(value = "antworten") List<String> antworten,
+            @RequestParam(value = "fragenkatalogId", required = false) Long fragenkatalogId, HttpSession session) {
 
-        // Antworten erstellen und hinzufügen
-        List<String> antworten = new ArrayList<>();
-        antworten.add(antwortA);  // Erste Antwort ist die richtige
-        antworten.add(antwortB);
-        antworten.add(antwortC);
-        antworten.add(antwortD);
+        if (antworten.size() != 4) {
+            throw new IllegalArgumentException("Es müssen genau 4 Antworten angegeben werden.");
+        }
 
         // Frage erstellen oder aktualisieren
-        Frage frage = (id != null) ? frageService.getFrageById(id) : new Frage();
+        Frage frage = (id != null && frageService.getFrageById(id) != null)
+                ? frageService.getFrageById(id)
+                : new Frage();
+        if (frage.getAngemeldeterBenutzer() != null && !frage.getAngemeldeterBenutzer().equals(session.getAttribute("AngemeldeterBenutzer"))) {
+            throw new IllegalArgumentException("Der Benutzer hat keine Berechtigung, diese Frage zu bearbeiten.");
+        }
         frage.setFrage(frageText);
         frage.setAntworten(antworten);
+        frage.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
 
-        // Frage speichern
         frageService.saveFrage(frage);
 
-        // Falls die Frage einem Fragenkatalog hinzugefügt werden soll
+        // Optional: Hinzufügen zur Fragenkatalog
         if (fragenkatalogId != null) {
             Fragenkatalog katalog = fragenkatalogService.getFragenkatalogById(fragenkatalogId);
             if (katalog != null) {
@@ -92,10 +91,6 @@ public class FragenAnsichtController {
             }
         }
 
-        // Rückleitung
-        if (fragenkatalogId != null) {
-            return "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + fragenkatalogId;
-        }
-        return "redirect:/meine_fragen";
+        return (fragenkatalogId != null) ? "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + fragenkatalogId : "redirect:/meine_fragen";
     }
 }

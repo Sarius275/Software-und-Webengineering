@@ -28,37 +28,56 @@ public class FragenkatalogServiceImpl implements FragenkatalogService {
     }
 
     @Override
-    public Fragenkatalog getFragenkatalogByName(String name) {
-        return fragenkatalogRepository.findAllByName(name).stream().findFirst().orElse(null);
-    }
-
-    @Override
     public List<Fragenkatalog> getAllFragenkataloge() {
         return (List<Fragenkatalog>) fragenkatalogRepository.findAll();
     }
 
     @Override
     public void deleteFragenkatalog(Long id) {
-        fragenkatalogRepository.deleteById(id);
+        Fragenkatalog katalog = getFragenkatalogById(id);
+
+        if (katalog != null) {
+            katalog.getFragen().forEach(frage -> frage.getFragenkatalog().remove(katalog));
+            katalog.getFragen().clear(); // Beziehungen entfernen
+
+            fragenkatalogRepository.delete(katalog); // Jetzt löschen
+        } else {
+            throw new IllegalArgumentException("Fragenkatalog konnte nicht gefunden werden.");
+        }
     }
 
     @Override
-    public void addFrageToFragenkatalog(Long fragenkatalogId, Long frageId) {
-        Fragenkatalog fragenkatalog = getFragenkatalogById(fragenkatalogId);
+    public void addFrageToFragenkatalog(Long frageId, Long katalogId) {
         Frage frage = frageRepository.findById(frageId).orElse(null);
-        if (fragenkatalog != null && frage != null) {
-            fragenkatalog.addFrage(frage);
-            saveFragenkatalog(fragenkatalog);
+        Fragenkatalog katalog = fragenkatalogRepository.findById(katalogId).orElse(null);
+
+        if (frage != null && katalog != null) {
+            if (!frage.getFragenkatalog().contains(katalog)) {
+                frage.getFragenkatalog().add(katalog); // Frage hinzufügen
+                katalog.getFragen().add(frage);       // Fragenkatalog aktualisieren
+            }
         }
+
+        frageRepository.save(frage); // Beide speichern
+        fragenkatalogRepository.save(katalog);
     }
 
     @Override
     public void removeFrageFromFragenkatalog(Long fragenkatalogId, Long frageId) {
         Fragenkatalog fragenkatalog = getFragenkatalogById(fragenkatalogId);
         Frage frage = frageRepository.findById(frageId).orElse(null);
+
         if (fragenkatalog != null && frage != null) {
-            fragenkatalog.removeFrage(frage);
-            saveFragenkatalog(fragenkatalog);
+            if (fragenkatalog.getFragen().contains(frage)) {
+                fragenkatalog.getFragen().remove(frage); // Verknüpfung entfernen
+                frage.getFragenkatalog().remove(fragenkatalog); // Möglichkeit: auch Rückrichtung entfernen
+
+                fragenkatalogRepository.save(fragenkatalog); // Änderungen speichern
+                frageRepository.save(frage);
+            }
+        } else {
+            // Optional: Fehlerbehandlung
+            throw new IllegalArgumentException("Frage oder Katalog konnte nicht gefunden werden.");
         }
     }
 }

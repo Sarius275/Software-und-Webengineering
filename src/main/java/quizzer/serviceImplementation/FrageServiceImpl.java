@@ -1,9 +1,9 @@
 package quizzer.serviceImplementation;
 
-import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import quizzer.model.Frage;
+import quizzer.model.Fragenkatalog;
 import quizzer.repository.FrageRepository;
 import quizzer.service.FrageService;
 
@@ -15,7 +15,6 @@ public class FrageServiceImpl implements FrageService {
     @Autowired
     private FrageRepository frageRepository;
 
-    @Transactional
     @Override
     public void saveFrage(Frage frage) {
         frageRepository.save(frage);
@@ -31,9 +30,14 @@ public class FrageServiceImpl implements FrageService {
         return (List<Frage>) frageRepository.findAll();
     }
 
-    @Transactional
     @Override
-    public void loescheFrage(long id) {
-        frageRepository.deleteById(id);
+    public void loescheFrage(Long id) {
+        Frage frage = frageRepository.findById(id).orElse(null);
+        if (frage != null) {
+            for (Fragenkatalog katalog : frage.getFragenkatalog()) {
+                katalog.getFragen().remove(frage); // Von der anderen Seite entfernen
+            }
+            frageRepository.delete(frage);
+        }
     }
 }
