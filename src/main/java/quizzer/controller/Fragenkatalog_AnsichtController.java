@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Fragenkatalog;
@@ -69,6 +70,35 @@ public class Fragenkatalog_AnsichtController {
         }
 
         return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
+    }
+
+    @PostMapping("/fragenkatalog_speichern")
+    public String saveFragenkatalog(@RequestParam(value = "id", required = false) Long fragenkatalogId,
+                                    @RequestParam(value = "name") String katalogName,
+                                    Model model) {
+        // Überprüfung, ob ein Katalog mit der ID existiert
+        Fragenkatalog fragenkatalog;
+        if (fragenkatalogId != null) {
+            // Bestehenden Fragenkatalog laden
+            fragenkatalog = fragenkatalogService.getFragenkatalogById(fragenkatalogId);
+            if (fragenkatalog == null) {
+                // Falls kein Katalog mit der übergebenen ID existiert
+                model.addAttribute("errorMessage", "Fragenkatalog konnte nicht gefunden werden.");
+                return "redirect:/meine_fragenkataloge";
+            }
+            // Aktualisiere den Namen
+            fragenkatalog.setName(katalogName);
+        } else {
+            // Neuen Fragenkatalog erstellen
+            fragenkatalog = new Fragenkatalog();
+            fragenkatalog.setName(katalogName);
+        }
+
+        // Speichervorgang
+        fragenkatalogService.saveFragenkatalog(fragenkatalog);
+
+        // Zurück zur Katalogliste oder Detailansicht
+        return "redirect:/meine_fragenkataloge";
     }
 
 }
