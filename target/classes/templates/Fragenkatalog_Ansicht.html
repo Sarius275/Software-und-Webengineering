@@ -35,7 +35,7 @@
 
         <div class="actions">
             <button type="button" class="addQstnbtn"
-                    th:onclick="|window.location.href='@{/fragen_ansicht}?katalogId=${fragenkatalog.id}'|">
+                    th:onclick="|window.location.href='@{/frage_zu_katalog_auswaehlen}?fragenkatalogId=${fragenkatalog.id}'|">
                 Frage hinzufügen
             </button>
         </div>
@@ -46,7 +46,7 @@
                 <li th:each="frage : ${fragenkatalog.fragen}">
                     <span th:text="${frage.frage}"></span>
                     <button type="button" class="delete-btn"
-                            th:onclick="|window.location.href='@{/frage_entfernen}?katalogId=${fragenkatalog.id}&frageId=${frage.id}'|">
+                            th:onclick="|window.location.href='@{/frage_entfernen}?fragenkatalogId=${fragenkatalog.id}&frageId=${frage.id}'|">
                         Entfernen
                     </button>
                 </li>

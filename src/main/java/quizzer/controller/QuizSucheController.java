@@ -43,12 +43,12 @@ public class QuizSucheController {
                     .collect(Collectors.toList());
         }
 
-        model.addAttribute("kataloge", kataloge);
+        model.addAttribute("fragenkataloge", kataloge);
         return "Quiz_Suche";
     }
 
     @PostMapping("/quiz_starten")
-    public String startQuiz(@RequestParam("katalogId") long katalogId, Model model) {
+    public String startQuiz(@RequestParam("fragenkatalogId") long katalogId, Model model) {
         Fragenkatalog fragenkatalog = fragenkatalogService.getFragenkatalogById(katalogId);
 
         if (fragenkatalog == null) {

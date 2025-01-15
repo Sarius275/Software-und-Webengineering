@@ -35,10 +35,10 @@
 
     <div class="answers" style="margin-top: 20px;">
         <h2>Suchergebnisse:</h2>
-        <div th:if="${#lists.isEmpty(kataloge)}">
+        <div th:if="${#lists.isEmpty(fragenkataloge)}">
             <p>Keine Fragenkataloge gefunden.</p>
         </div>
-        <div th:each="katalog : ${kataloge}"
+        <div th:each="katalog : ${fragenkataloge}"
              style="text-align: center; border: 1px solid black; padding: 15px; margin: 10px 0;">
             <span th:text="${katalog.name}"></span>
             <form th:action="@{/quiz_starten}" method="post" style="margin-top: 10px;">

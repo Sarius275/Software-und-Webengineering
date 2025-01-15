@@ -10,7 +10,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Frage;
+import quizzer.model.Fragenkatalog;
 import quizzer.service.FrageService;
+import quizzer.service.FragenkatalogService;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -19,17 +21,19 @@ import java.util.List;
 public class FragenAnsichtController {
 
     @Autowired
+    private FragenkatalogService fragenkatalogService;
+    @Autowired
     private FrageService frageService;
 
-    public FragenAnsichtController(FrageService frageService) {
+    public FragenAnsichtController(FrageService frageService, FragenkatalogService fragenkatalogService) {
         this.frageService = frageService;
+        this.fragenkatalogService = fragenkatalogService;
     }
 
     @GetMapping("/fragen_ansicht")
     public String fragenAnsichtPage(
             @RequestParam(value = "id", required = false) Long id,
             Model model, HttpSession httpSession) {
-
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
 
         if (benutzer == null) {
@@ -56,23 +60,42 @@ public class FragenAnsichtController {
 
     @PostMapping("/fragen_speichern")
     public String speichernFrage(
-            @RequestParam(value = "id", required = false) Integer id,
+            @RequestParam(value = "id", required = false) Long id,
             @RequestParam("frage") String frageText,
             @RequestParam(value = "antwortA") String antwortA,
             @RequestParam(value = "antwortB") String antwortB,
             @RequestParam(value = "antwortC") String antwortC,
-            @RequestParam(value = "antwortD") String antwortD) {
+            @RequestParam(value = "antwortD") String antwortD,
+            @RequestParam(value = "fragenkatalogId", required = false) Long fragenkatalogId) {
 
+        // Antworten erstellen und hinzufügen
         List<String> antworten = new ArrayList<>();
         antworten.add(antwortA);  // Erste Antwort ist die richtige
         antworten.add(antwortB);
         antworten.add(antwortC);
         antworten.add(antwortD);
 
+        // Frage erstellen oder aktualisieren
         Frage frage = (id != null) ? frageService.getFrageById(id) : new Frage();
         frage.setFrage(frageText);
         frage.setAntworten(antworten);
+
+        // Frage speichern
         frageService.saveFrage(frage);
+
+        // Falls die Frage einem Fragenkatalog hinzugefügt werden soll
+        if (fragenkatalogId != null) {
+            Fragenkatalog katalog = fragenkatalogService.getFragenkatalogById(fragenkatalogId);
+            if (katalog != null) {
+                katalog.getFragen().add(frage);
+                fragenkatalogService.saveFragenkatalog(katalog);
+            }
+        }
+
+        // Rückleitung
+        if (fragenkatalogId != null) {
+            return "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + fragenkatalogId;
+        }
         return "redirect:/meine_fragen";
     }
 }
