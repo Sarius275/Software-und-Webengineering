@@ -1,3 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="generator" content="GitLab Pages">
+    <title>Profil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
+    <div class="menu">
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
+        </div>
+    </div>
+</div>
+
 <div class="containerAlt2">
     <h1>Meine Fragen</h1>
 
@@ -30,3 +55,5 @@
         </ul>
     </div>
 </div>
+</body>
+</html>
