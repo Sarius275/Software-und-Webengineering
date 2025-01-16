@@ -1,5 +1,6 @@
 package quizzer.controller;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -35,10 +36,10 @@ public class Fragen_SucheController {
 
     @PostMapping("/frage_hinzufuegen")
     public String addFrageToFragenkatalog(@RequestParam("fragenkatalogId") Long katalogId,
-                                          @RequestParam("frageId") Long frageId) {
+                                          @RequestParam("frageId") Long frageId, HttpSession session) {
         // Frage zu einem Katalog hinzufügen
         fragenkatalogService.addFrageToFragenkatalog(katalogId, frageId);
-        fragenkatalogService.saveFragenkatalog(fragenkatalogService.getFragenkatalogById(katalogId));
+        fragenkatalogService.saveFragenkatalog(fragenkatalogService.getFragenkatalogById(katalogId), session);
 
         // Zurück zur Detailansicht des Katalogs
         return "redirect:/fragenkatalog_ansicht?fragenkatalogId=" + katalogId;

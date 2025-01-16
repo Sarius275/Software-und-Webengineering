@@ -21,7 +21,7 @@ public class Fragenkatalog_AnsichtController {
     private FrageService frageService;
 
     @GetMapping("/fragenkatalog_ansicht")
-    public String fragenkatalogAnsicht(@RequestParam(value = "id", required = false) Long id, Model model, HttpSession httpSession) {
+    public String fragenkatalogAnsicht(@RequestParam(value = "fragenkatalogId", required = false) Long id, Model model, HttpSession httpSession) {
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
         if (benutzer == null) {
             model.addAttribute("error", "Benutzer wurde nicht gefunden.");
@@ -60,7 +60,7 @@ public class Fragenkatalog_AnsichtController {
             return "redirect:/meine_fragenkataloge";
         }
         fragenkatalogService.removeFrageFromFragenkatalog(katalogId, frageId);
-        fragenkatalogService.saveFragenkatalog(fragenkatalog);
+        fragenkatalogService.saveFragenkatalog(fragenkatalog, httpSession);
         return "redirect:/fragenkatalog_ansicht?id=" + katalogId;
     }
 
@@ -81,6 +81,7 @@ public class Fragenkatalog_AnsichtController {
             }
             // Aktualisiere den Namen
             fragenkatalog.setName(katalogName);
+            fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
         } else {
             // Neuen Fragenkatalog erstellen
             fragenkatalog = new Fragenkatalog();
@@ -89,7 +90,7 @@ public class Fragenkatalog_AnsichtController {
         }
 
         // Speichervorgang
-        fragenkatalogService.saveFragenkatalog(fragenkatalog);
+        fragenkatalogService.saveFragenkatalog(fragenkatalog, session);
 
         // Zurück zur Katalogliste oder Detailansicht
         return "redirect:/meine_fragenkataloge";

@@ -28,7 +28,7 @@
 
     <!-- Liste aller Fragen mit Checkboxes -->
     <form action="/frage_hinzufuegen" method="post">
-        <input type="hidden" name="fragenkatalogId" th:value="${fragenkatalogId}">
+        <input type="hidden" name="fragenkatalogId" th:value="${fragenkatalog.id}">
 
         <!-- Fragen als Checkliste darstellen -->
         <div class="questions-list">

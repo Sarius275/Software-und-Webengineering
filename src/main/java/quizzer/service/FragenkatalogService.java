@@ -1,14 +1,14 @@
 //Simon
 package quizzer.service;
 
+import jakarta.servlet.http.HttpSession;
 import quizzer.model.Fragenkatalog;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public interface FragenkatalogService {
 
-    void saveFragenkatalog(Fragenkatalog fragenkatalog);
+    void saveFragenkatalog(Fragenkatalog fragenkatalog, HttpSession session);
 
     Fragenkatalog getFragenkatalogById(Long id);
 
