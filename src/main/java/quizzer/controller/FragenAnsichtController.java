@@ -80,7 +80,7 @@ public class FragenAnsichtController {
         frage.setAntworten(antworten);
         frage.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
 
-        frageService.saveFrage(frage);
+        frageService.saveFrage(frage, session);
 
         // Optional: Hinzufügen zur Fragenkatalog
         if (fragenkatalogId != null) {
