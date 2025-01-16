@@ -49,7 +49,6 @@
     <!-- Antworten -->
     <form action="/quiz_beantworten" method="post">
         <div class="answers" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <input type="hidden" name="_csrf" th:value="${_csrf.token}">
             <input type="hidden" name="spielmodus" th:value="${spielmodus}">
             <input type="hidden" name="questionIndex" th:value="${currentQuestionIndex}">
 
