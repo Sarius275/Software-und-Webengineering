@@ -27,6 +27,9 @@ public class Fragenkatalog {
     @Column(name = "erstellungsdatum", nullable = false, updatable = false)
     private LocalDateTime erstellungsdatum;
 
+    public Fragenkatalog(String name) {
+        this.name = name;
+    }
     @PrePersist
     public void setErstellungsdatum() {
         this.erstellungsdatum = LocalDateTime.now();

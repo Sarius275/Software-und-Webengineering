@@ -76,18 +76,15 @@ public class Fragenkatalog_AnsichtController {
 
             if (fragenkatalog == null) {
                 // Falls kein Katalog mit der übergebenen ID existiert
-                fragenkatalog = new Fragenkatalog();
+                fragenkatalog = new Fragenkatalog(katalogName);
                 fragenkatalog.setId(fragenkatalogId);
                 fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
-                fragenkatalog.setName(katalogName);
             }
             // Aktualisiere den Namen
             fragenkatalog.setName(katalogName);
-            fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
         } else {
             // Neuen Fragenkatalog erstellen
-            fragenkatalog = new Fragenkatalog();
-            fragenkatalog.setName(katalogName);
+            fragenkatalog = new Fragenkatalog(katalogName);
             fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
         }
 
