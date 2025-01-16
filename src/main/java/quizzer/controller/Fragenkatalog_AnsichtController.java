@@ -76,8 +76,10 @@ public class Fragenkatalog_AnsichtController {
 
             if (fragenkatalog == null) {
                 // Falls kein Katalog mit der übergebenen ID existiert
-                model.addAttribute("errorMessage", "Fragenkatalog konnte nicht gefunden werden.");
-                return "redirect:/meine_fragenkataloge";
+                fragenkatalog = new Fragenkatalog();
+                fragenkatalog.setId(fragenkatalogId);
+                fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
+                fragenkatalog.setName(katalogName);
             }
             // Aktualisiere den Namen
             fragenkatalog.setName(katalogName);
