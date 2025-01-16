@@ -1,9 +1,12 @@
 package quizzer.serviceImplementation;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Frage;
 import quizzer.model.Fragenkatalog;
+import quizzer.repository.AngemeldeterBenutzerRepository;
 import quizzer.repository.FrageRepository;
 import quizzer.service.FrageService;
 
@@ -14,9 +17,14 @@ public class FrageServiceImpl implements FrageService {
 
     @Autowired
     private FrageRepository frageRepository;
+    @Autowired
+    private AngemeldeterBenutzerRepository angemeldeterBenutzerRepository;
 
     @Override
-    public void saveFrage(Frage frage) {
+    public void saveFrage(Frage frage, HttpSession session) {
+        AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer");
+        benutzer.getFragen().add(frage);
+        angemeldeterBenutzerRepository.save(benutzer);
         frageRepository.save(frage);
     }
 
