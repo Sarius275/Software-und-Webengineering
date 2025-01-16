@@ -87,7 +87,7 @@ public class FragenAnsichtController {
             Fragenkatalog katalog = fragenkatalogService.getFragenkatalogById(fragenkatalogId);
             if (katalog != null) {
                 katalog.getFragen().add(frage);
-                fragenkatalogService.saveFragenkatalog(katalog);
+                fragenkatalogService.saveFragenkatalog(katalog, session);
             }
         }
 

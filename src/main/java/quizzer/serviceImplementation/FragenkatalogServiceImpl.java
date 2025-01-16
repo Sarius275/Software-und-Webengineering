@@ -1,7 +1,9 @@
 package quizzer.serviceImplementation;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import quizzer.model.AngemeldeterBenutzer;
 import quizzer.model.Frage;
 import quizzer.model.Fragenkatalog;
 import quizzer.repository.FrageRepository;
@@ -18,8 +20,12 @@ public class FragenkatalogServiceImpl implements FragenkatalogService {
     private FrageRepository frageRepository;
 
     @Override
-    public void saveFragenkatalog(Fragenkatalog fragenkatalog) {
-        fragenkatalogRepository.save(fragenkatalog);
+    public void saveFragenkatalog(Fragenkatalog fragenkatalog, HttpSession session) {
+        if (fragenkatalog.getAngemeldeterBenutzer() != null) {
+            fragenkatalogRepository.save(fragenkatalog);
+        } else {
+            fragenkatalog.setAngemeldeterBenutzer((AngemeldeterBenutzer) session.getAttribute("AngemeldeterBenutzer"));
+        }
     }
 
     @Override

@@ -27,7 +27,7 @@
     <h1 th:if="${fragenkatalog.id == null}">Neuen Fragenkatalog erstellen</h1>
 
     <form th:action="@{/fragenkatalog_speichern}" method="post">
-        <input type="hidden" th:if="${fragenkatalog.id != null}" name="id" th:value="${fragenkatalog.id}" />
+        <input type="hidden" th:if="${fragenkatalog.id != null}" name="fragenkatalogId" th:value="${fragenkatalog.id}" />
 
         <label for="name">Name des Fragenkatalogs:</label>
         <input type="text" id="name" name="name" th:placeholder="'Name eingeben...'"
