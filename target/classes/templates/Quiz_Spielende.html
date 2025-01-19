@@ -1,10 +1,9 @@
-<!--Erik-->
+<!-- Erik -->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Spielende</title>
+    <meta charset="UTF-8"/>
+    <title>Quiz Spielende</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -15,32 +14,22 @@
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
         <a th:href="@{/login}">Login</a>
     </div>
-    <div class="menu-icon">
-        ☰
-        <div class="menu-icon-content">
-            <a th:href="@{/profil_ansicht}">Mein Profil</a>
-            <a th:href="@{/statistik}">Statistiken</a>
-        </div>
-    </div>
 </div>
 
-<div class="container">
-    <h1>Herzlichen Glückwunsch!</h1>
-    <p>Sie haben das Spiel erfolgreich beendet!</p>
-    <div th:if="${spielmodus == 'Singleplayer'}">
-        <p>Ihre Punktzahl: <b th:text="${player1Score}">10</b></p>
-    </div>
-    <div th:if="${spielmodus == 'Multiplayer'}">
-        <p>Punktzahl Spieler 1: <b th:text="${player1Score}">10</b></p>
-        <p>Punktzahl Spieler 2: <b th:text="${player2Score}">8</b></p>
-    </div>
+<h1>Herzlichen Glückwunsch!</h1>
+<p>Sie haben das Spiel erfolgreich beendet!</p>
+
+<div th:if="${spielmodus == 'Singleplayer'}">
+    <p>Ihre Punktzahl: <b th:text="${player1Score}">10</b></p>
+</div>
+<div th:if="${spielmodus == 'Multiplayer'}">
+    <p>Punktzahl Spieler 1: <b th:text="${player1Score}">10</b></p>
+    <p>Punktzahl Spieler 2: <b th:text="${player2Score}">8</b></p>
 </div>
 
-<div class="katalog-actions">
-    <a type="button" class="bckTMnMnu" th:href="@{/}">Zurück zum Hauptmenü</a>
-    <a type="button" class="rply" th:href="@{/quiz_suche}">Anderes Quiz wählen</a>
-
-
+<div>
+    <a th:href="@{/}">Zurück zur Startseite</a> |
+    <a th:href="@{/quiz_suche}">Anderes Quiz wählen</a>
 </div>
 </body>
 </html>

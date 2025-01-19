@@ -1,3 +1,4 @@
+<!-- Erik -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -23,30 +24,43 @@
 </div>
 
 <div class="container">
-    <h1 th:if="${fragenkatalog.id != null}">Fragenkatalog bearbeiten</h1>
-    <h1 th:if="${fragenkatalog.id == null}">Neuen Fragenkatalog erstellen</h1>
+    <!-- Überschrift -->
+    <h1 th:if="${fragenkatalog.id != null and fragenkatalog.id > 0}">
+        Fragenkatalog bearbeiten
+    </h1>
+    <h1 th:if="${fragenkatalog.id == null or fragenkatalog.id == 0}">
+        Neuen Fragenkatalog erstellen
+    </h1>
 
+    <!-- Wichtig: Action zu /fragenkatalog_speichern -->
     <form th:action="@{/fragenkatalog_speichern}" method="post">
-        <input type="hidden" th:if="${fragenkatalog.id != null}" name="fragenkatalogId" th:value="${fragenkatalog.id}" />
+
+        <!-- Nur anzeigen, wenn ID > 0 -->
+        <input type="hidden" name="id"
+               th:if="${fragenkatalog.id != null and fragenkatalog.id > 0}"
+               th:value="${fragenkatalog.id}"/>
 
         <label for="name">Name des Fragenkatalogs:</label>
-        <input type="text" id="name" name="name" th:placeholder="'Name eingeben...'"
-               th:value="${fragenkatalog.name}" class="text-input"/>
+        <input type="text" id="name" name="name"
+               th:value="${fragenkatalog.name}"
+               th:placeholder="'Name eingeben...'"/>
 
-        <div class="actions">
+        <!-- Fragen hinzufügen nur bei existierendem Katalog (id>0) -->
+        <div class="actions" th:if="${fragenkatalog.id != null and fragenkatalog.id > 0}">
             <button type="button" class="addQstnbtn"
-                    th:onclick="|window.location.href='@{/frage_zu_katalog_auswaehlen}?fragenkatalogId=${fragenkatalog.id}'|">
+                    th:onclick="|window.location.href='@{/frage_zu_katalog_auswaehlen(fragenkatalogId=${fragenkatalog.id})}'|">
                 Frage hinzufügen
             </button>
         </div>
 
+        <!-- Auflistung der Fragen -->
         <div class="questions-list">
             <h2>Fragen im Katalog:</h2>
             <ul>
                 <li th:each="frage : ${fragenkatalog.fragen}">
                     <span th:text="${frage.frage}"></span>
                     <button type="button" class="delete-btn"
-                            th:onclick="|window.location.href='@{/frage_entfernen}?fragenkatalogId=${fragenkatalog.id}&frageId=${frage.id}'|">
+                            th:onclick="|window.location.href='@{/frage_entfernen(fragenkatalogId=${fragenkatalog.id}, frageId=${frage.id})}'|">
                         Entfernen
                     </button>
                 </li>
@@ -55,7 +69,9 @@
 
         <div class="controls">
             <button type="submit" class="save-btn">Speichern</button>
-            <button type="button" class="cancel-btn" th:onclick="|window.location.href='@{/meine_fragenkataloge}'|">Abbrechen</button>
+            <button type="button" class="cancel-btn"
+                    th:onclick="|window.location.href='@{/meine_fragenkataloge}'|">Abbrechen
+            </button>
         </div>
     </form>
 </div>

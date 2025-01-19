@@ -20,7 +20,8 @@ public class Fragenkatalog {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private long id;
     private String name;
-    @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(name = "fragenkatalog_fragen", joinColumns = @JoinColumn(name = "fragenkatalog_id"), inverseJoinColumns = @JoinColumn(name = "frage_id"))
     private List<Frage> fragen;
     @ManyToOne(fetch = FetchType.EAGER)
     private AngemeldeterBenutzer angemeldeterBenutzer;

@@ -36,9 +36,9 @@ public class ProfilController {
 
     @PostMapping("/profil_update")
     public String updateProfil(HttpSession httpSession,
-            @RequestParam("email") String email,
-            @RequestParam("password") String password,
-            Model model) {
+                               @RequestParam("email") String email,
+                               @RequestParam("password") String password,
+                               Model model) {
 
         AngemeldeterBenutzer benutzer = (AngemeldeterBenutzer) httpSession.getAttribute("AngemeldeterBenutzer");
         if (benutzer == null) {
@@ -61,7 +61,7 @@ public class ProfilController {
 
     @PostMapping("/benutzer/delete")
     public String deleteBenutzer(@RequestParam Long benutzerId) {
-        angemeldeterBenutzerService.deleteAngemeldeterBenutzer(benutzerId); // Benutzer löschen
-        return "redirect:/"; // Weiterleitung zur Startseite
+        angemeldeterBenutzerService.deleteAngemeldeterBenutzer(benutzerId);
+        return "redirect:/";
     }
 }

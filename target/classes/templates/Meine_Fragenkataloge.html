@@ -1,9 +1,8 @@
-<!--Omar-->
+<!-- Omar -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
     <title>Meine Fragenkataloge</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -26,13 +25,6 @@
 
 <div class="containerAlt2">
     <h1>Meine Fragenkataloge</h1>
-    <div class="search-filter-container">
-        <div class="search-bar">
-            <label for="search">🔍</label>
-            <input type="text" id="search" placeholder="Suchen...">
-        </div>
-        <button class="filter-btn">Filtern</button>
-    </div>
     <div class="container">
         <ul>
             <li th:each="fragenkatalog : ${fragenkataloge}">
@@ -41,11 +33,15 @@
                         th:onclick="|window.location.href='@{/fragenkatalog_ansicht}?id=' + ${fragenkatalog.id}|">
                     Bearbeiten
                 </button>
-                <form th:action="@{/meine_fragenkataloge/delete/{id}(id=${fragenkatalog.id})}" method="post" style="display:inline;">
+                <form th:action="@{|/meine_fragenkataloge/delete/${fragenkatalog.id}|}"
+                      method="post" style="display:inline;">
                     <button type="submit" class="delete-btn">Löschen</button>
                 </form>
             </li>
         </ul>
+
+        <!-- Button, um einen NEUEN Katalog zu erstellen -->
+        <!-- Aufruf ohne ID => führt zu "id == null", ergo Neuerstellung -->
         <button class="startbtn"
                 th:onclick="|window.location.href='@{/fragenkatalog_ansicht}'|">
             Neuen Katalog erstellen

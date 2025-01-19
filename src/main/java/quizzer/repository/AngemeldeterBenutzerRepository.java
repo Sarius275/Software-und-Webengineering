@@ -1,4 +1,4 @@
-//Simon
+//Simon, Omar
 package quizzer.repository;
 
 import org.springframework.data.repository.CrudRepository;

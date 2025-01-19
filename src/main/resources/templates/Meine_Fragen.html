@@ -1,9 +1,9 @@
+<!-- Omar -->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Profil</title>
+    <meta charset="UTF-8"/>
+    <title>Meine Fragen</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
@@ -14,8 +14,7 @@
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
         <a th:href="@{/login}">Login</a>
     </div>
-    <div class="menu-icon">
-        ☰
+    <div class="menu-icon">☰
         <div class="menu-icon-content">
             <a th:href="@{/profil_ansicht}">Mein Profil</a>
             <a th:href="@{/statistik}">Statistiken</a>
@@ -26,28 +25,23 @@
 <div class="containerAlt2">
     <h1>Meine Fragen</h1>
 
-    <!-- Button zum Hinzufügen einer neuen Frage -->
     <div class="add-question-container">
-        <a th:href="@{/fragen_ansicht}" class="add-btn">➕ Neue Frage erstellen</a>
-    </div>
-
-    <!-- Suchleiste und Filteroptionen -->
-    <div class="search-filter-container">
-        <div class="search-bar">
-            <label for="search">🔍</label>
-            <input type="text" id="search" placeholder="Suchen...">
-        </div>
-        <button class="filter-btn">Filtern</button>
+        <a class="add-btn" th:href="@{/fragen_ansicht}">➕ Neue Frage erstellen</a>
     </div>
 
     <div class="container">
         <b>Hier sind deine erstellten Fragen:</b>
         <ul>
-            <li th:each="frage : ${questions}">
-                <span th:text="'Frage: ' + ${frage.name}"></span>
+            <li th:each="frage : ${fragen}">
+                <span th:text="'Frage: ' + ${frage.frage}"></span>
+
                 <div>
-                    <button class="save-btn" th:href="@{/FragenAnsicht/{id}(id=${frage.id})}">Bearbeiten</button>
-                    <form th:action="@{/meine_fragen/delete/{id}(id=${frage.id})}" method="post" style="display:inline;">
+                    <a class="save-btn"
+                       th:href="@{|/fragen_ansicht?id=${frage.id}|}">
+                        Bearbeiten
+                    </a>
+                    <form th:action="@{|/meine_fragen/delete/${frage.id}|}"
+                          method="post" style="display:inline;">
                         <button type="submit" class="delete-btn">Löschen</button>
                     </form>
                 </div>
@@ -57,3 +51,4 @@
 </div>
 </body>
 </html>
+

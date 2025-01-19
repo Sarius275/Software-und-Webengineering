@@ -1,9 +1,8 @@
-<!--Alder-->
+<!-- Alder -->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
+    <meta charset="UTF-8">
     <title>Quiz Suche</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -15,8 +14,7 @@
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
         <a th:href="@{/login}">Login</a>
     </div>
-    <div class="menu-icon">
-        ☰
+    <div class="menu-icon">☰
         <div class="menu-icon-content">
             <a th:href="@{/profil_ansicht}">Mein Profil</a>
             <a th:href="@{/statistik}">Statistiken</a>
@@ -41,8 +39,10 @@
         <div th:each="katalog : ${fragenkataloge}"
              style="text-align: center; border: 1px solid black; padding: 15px; margin: 10px 0;">
             <span th:text="${katalog.name}"></span>
+
+            <!-- Quiz starten -->
             <form th:action="@{/quiz_starten}" method="post" style="margin-top: 10px;">
-                <input type="hidden" name="katalogId" th:value="${katalog.id}">
+                <input type="hidden" name="fragenkatalogId" th:value="${katalog.id}"/>
                 <button type="submit" class="startbtn">Quiz starten</button>
             </form>
         </div>

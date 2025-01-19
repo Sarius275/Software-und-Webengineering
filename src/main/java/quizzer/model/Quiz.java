@@ -18,7 +18,7 @@ public class Quiz {
 
     private String name;
 
-    @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.PERSIST)
+    @ManyToOne(fetch = FetchType.EAGER)
     private Fragenkatalog fragenkatalog;
 
     private int punkte;
@@ -41,3 +41,5 @@ public class Quiz {
         return statistik;
     }
 }
+
+

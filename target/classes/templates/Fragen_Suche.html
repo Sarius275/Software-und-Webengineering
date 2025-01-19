@@ -1,53 +1,47 @@
+<!-- Simon, Alder, Omar, Erik-->
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Frage zu Katalog hinzufügen</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
 <div class="navbar">
-    <div class="logo"><a href="/">Quizzer</a></div>
+    <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
-        <a href="/meine_fragenkataloge">Meine Fragenkataloge</a>
-        <a href="/meine_fragen">Meine Fragen</a>
-        <a href="/login">Login</a>
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
     </div>
 </div>
 
 <div class="container">
     <h1>Frage zu Katalog hinzufügen</h1>
 
-    <!-- Button, um eine neue Frage zu erstellen -->
     <div class="new-question">
         <a class="btn" th:href="@{/fragen_ansicht}">
             Neue Frage erstellen
         </a>
     </div>
 
-    <!-- Liste aller Fragen mit Checkboxes -->
-    <form action="/frage_hinzufuegen" method="post">
-        <input type="hidden" name="fragenkatalogId" th:value="${fragenkatalog.id}">
+    <form th:action="@{/frage_hinzufuegen}" method="post">
+        <input type="hidden" name="fragenkatalogId" th:value="${katalogId}"/>
 
-        <!-- Fragen als Checkliste darstellen -->
-        <div class="questions-list">
-            <div th:each="frage : ${alleFragen}">
-                <label>
-                    <input type="checkbox" name="frageIds" th:value="${frage.id}">
-                    <span th:text="${frage.frage}"></span>
-                </label>
-            </div>
+        <div th:each="frage : ${alleFragen}">
+            <label>
+                <input type="checkbox" name="frageIds" th:value="${frage.id}"/>
+                <span th:text="${frage.frage}"></span>
+            </label>
         </div>
 
-        <!-- Hinzufügen-Button -->
         <button type="submit">Hinzufügen</button>
     </form>
 
-    <!-- Abbrechen-Button -->
     <div class="controls">
-        <!-- Abbrechen-Link -->
-        <a th:href="@{/fragenkatalog_ansicht(fragenkatalogId=${fragenkatalogId})}" class="cancel-btn">Abbrechen</a>
+        <a th:href="@{|/fragenkatalog_ansicht?id=${katalogId}|}" class="cancel-btn">Abbrechen</a>
     </div>
 </div>
 

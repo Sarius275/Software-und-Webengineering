@@ -32,19 +32,16 @@ public class RegistrierenController {
             @RequestParam String email,
             Model model) {
 
-        // Überprüfen, ob der Benutzername bereits existiert
         if (angemeldeterBenutzerService.getAllAngemeldeteBenutzer().stream().anyMatch(b -> b.getBenutzername().equals(benutzername))) {
             model.addAttribute("error", "Der Benutzername ist bereits vergeben.");
             return "Registrieren";
         }
 
-        // Neuen Benutzer erstellen
         AngemeldeterBenutzer neuerBenutzer = new AngemeldeterBenutzer();
         neuerBenutzer.setBenutzername(benutzername);
         neuerBenutzer.setPassword(password);
         neuerBenutzer.setEmail(email);
 
-        // Benutzer speichern
         angemeldeterBenutzerService.saveAngemeldeterBenutzer(neuerBenutzer);
         angemeldeterBenutzerService.login(neuerBenutzer, neuerBenutzer.getPassword());
         return "redirect:/login";

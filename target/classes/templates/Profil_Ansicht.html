@@ -1,9 +1,8 @@
-<!--Omar-->
+<!-- Omar -->
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
     <title>Profil</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -15,8 +14,7 @@
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
         <a th:href="@{/login}">Login</a>
     </div>
-    <div class="menu-icon">
-        ☰
+    <div class="menu-icon">☰
         <div class="menu-icon-content">
             <a th:href="@{/profil_ansicht}">Mein Profil</a>
             <a th:href="@{/statistik}">Statistiken</a>
@@ -27,38 +25,36 @@
 <div class="containerAlt2">
     <h1>Dein Profil</h1>
 
-    <!-- Benutzerinformationen -->
     <div class="container">
         <p><b>Benutzername:</b> <span th:text="${benutzer.benutzername}"></span></p>
         <p><b>E-Mail:</b> <span th:text="${benutzer.email}"></span></p>
-        <p><b>Erstellte Fragen:</b> <span th:text="${benutzer.fragen.size() != null ? benutzer.fragen.size() : 0}"></span></p>
-        <p><b>Erstellte Fragenkataloge:</b> <span th:text="${benutzer.fragenkataloge.size() != null ? benutzer.fragenkataloge.size() : 0}"></span></p>
+        <p><b>Erstellte Fragen:</b>
+            <span th:text="${benutzer.fragen != null ? benutzer.fragen.size() : 0}"></span>
+        </p>
+        <p><b>Erstellte Fragenkataloge:</b>
+            <span th:text="${benutzer.fragenkataloge != null ? benutzer.fragenkataloge.size() : 0}"></span>
+        </p>
     </div>
 
-    <!-- Formular zum Ändern der E-Mail und des Passworts -->
     <div class="form-container">
         <form th:action="@{/profil_update}" method="post">
             <input type="hidden" name="benutzerId" th:value="${benutzer.id}">
 
             <label for="email">Neue E-Mail:</label>
-            <input type="email" id="email" name="email" placeholder="Neue E-Mail" required>
-            <br>
+            <input type="email" id="email" name="email" placeholder="Neue E-Mail" required><br>
 
             <label for="password">Neues Passwort:</label>
-            <input type="password" id="password" name="password" placeholder="Neues Passwort">
-            <br>
+            <input type="password" id="password" name="password" placeholder="Neues Passwort"><br>
 
             <button type="submit">Speichern</button>
         </form>
     </div>
 
-    <!-- Benutzer löschen -->
     <form th:action="@{/benutzer/delete}" method="post" style="margin-bottom: 1rem;">
         <input type="hidden" name="benutzerId" th:value="${benutzer.id}">
         <button type="submit" class="startbtn deletebtn">Benutzer löschen</button>
     </form>
 
-    <!-- Zurück zur Startseite -->
     <button class="startbtn beenden" th:onclick="|window.location.href='@{/}'|">Zurück zur Startseite</button>
 </div>
 </body>

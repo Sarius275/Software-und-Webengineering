@@ -1,53 +1,111 @@
+<!-- Alder-->
 <!DOCTYPE html>
 <html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
+    <meta charset="UTF-8">
     <title>Fragen Ansicht</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="navbar">
     <div class="logo"><a th:href="@{/}">Quizzer</a></div>
-    <div class="menu"><a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a> <a th:href="@{/meine_fragen}">Meine
-        Fragen</a> <a th:href="@{/login}">Login</a></div>
-    <div class="menu-icon"> ☰
-        <div class="menu-icon-content"><a th:href="@{/profil_ansicht}">Mein Profil</a> <a th:href="@{/statistik}">Statistiken</a>
+    <div class="menu">
+        <a th:href="@{/meine_fragenkataloge}">Meine Fragenkataloge</a>
+        <a th:href="@{/meine_fragen}">Meine Fragen</a>
+        <a th:href="@{/login}">Login</a>
+    </div>
+    <div class="menu-icon">
+        ☰
+        <div class="menu-icon-content">
+            <a th:href="@{/profil_ansicht}">Mein Profil</a>
+            <a th:href="@{/statistik}">Statistiken</a>
         </div>
     </div>
 </div>
-<div class="container"><h1 th:if="${frage?.id != null}">Frage bearbeiten</h1>
-    <h1 th:if="${frage?.id == null}">Neue Frage erstellen</h1>
-    <form th:action="@{/fragen_speichern}" method="post"><input type="hidden" th:if="${frage?.id != null}" name="id"
-                                                                th:value="${frage.id}"/> <label
-            for="frage">Frage:</label> <textarea id="frage" name="frage" class="question-input"
-                                                 th:placeholder="'Fragentext...'" th:text="${frage?.frage}" required></textarea>
+
+<div class="container">
+
+    <!-- Entscheide an der ID, ob wir bearbeiten oder neu erstellen -->
+    <h1 th:if="${frage.id != null and frage.id > 0}">Frage bearbeiten</h1>
+    <h1 th:if="${frage.id == null or frage.id == 0}">Neue Frage erstellen</h1>
+
+    <!-- POST-Formular an /fragen_speichern -->
+    <form th:action="@{/fragen_speichern}" method="post">
+        <!-- Falls bereits ID vorhanden, mitschicken -->
+        <input type="hidden" th:if="${frage.id != null and frage.id > 0}" name="id"
+               th:value="${frage.id}"/>
+
+        <label for="frage">Frage:</label>
+        <textarea id="frage" name="frage"
+                  th:placeholder="'Fragentext...'"
+                  th:text="${frage.frage}"
+                  required></textarea>
+
         <div class="answers">
-            <div class="answer-item"><label for="antwortA">A (Richtige Antwort):</label> <input type="text"
-                                                                                                id="antwortA"
-                                                                                                name="antworten"
-                                                                                                class="answer-box"
-                                                                                                th:value="${frage?.antworten != null && frage.antworten.size() > 0 ? frage.antworten[0] : ''}"
-                                                                                                required/></div>
-            <div class="answer-item"><label for="antwortB">B:</label> <input type="text" id="antwortB" name="antworten"
-                                                                             class="answer-box"
-                                                                             th:value="${frage?.antworten != null && frage.antworten.size() > 1 ? frage.antworten[1] : ''}"
-                                                                             required/></div>
-            <div class="answer-item"><label for="antwortC">C:</label> <input type="text" id="antwortC" name="antworten"
-                                                                             class="answer-box"
-                                                                             th:value="${frage?.antworten != null && frage.antworten.size() > 2 ? frage.antworten[2] : ''}"
-                                                                             required/></div>
-            <div class="answer-item"><label for="antwortD">D:</label> <input type="text" id="antwortD" name="antworten"
-                                                                             class="answer-box"
-                                                                             th:value="${frage?.antworten != null && frage.antworten.size() > 3 ? frage.antworten[3] : ''}"
-                                                                             required/></div>
+
+            <!-- Antwort A -->
+            <div class="answer-item">
+                <label for="antwortA">A (Richtige Antwort):</label>
+                <input type="text" id="antwortA" name="antworten"
+                       class="answer-box"
+                       th:value="${
+                         (frage.antworten != null and #lists.size(frage.antworten) > 0)
+                          ? frage.antworten[0] : ''
+                       }"
+                       required/>
+            </div>
+
+            <!-- Antwort B -->
+            <div class="answer-item">
+                <label for="antwortB">B:</label>
+                <input type="text" id="antwortB" name="antworten"
+                       class="answer-box"
+                       th:value="${
+                         (frage.antworten != null and #lists.size(frage.antworten) > 1)
+                          ? frage.antworten[1] : ''
+                       }"
+                       required/>
+            </div>
+
+            <!-- Antwort C -->
+            <div class="answer-item">
+                <label for="antwortC">C:</label>
+                <input type="text" id="antwortC" name="antworten"
+                       class="answer-box"
+                       th:value="${
+                         (frage.antworten != null and #lists.size(frage.antworten) > 2)
+                          ? frage.antworten[2] : ''
+                       }"
+                       required/>
+            </div>
+
+            <!-- Antwort D -->
+            <div class="answer-item">
+                <label for="antwortD">D:</label>
+                <input type="text" id="antwortD" name="antworten"
+                       class="answer-box"
+                       th:value="${
+                         (frage.antworten != null and #lists.size(frage.antworten) > 3)
+                          ? frage.antworten[3] : ''
+                       }"
+                       required/>
+            </div>
         </div>
+
+        <!-- Falls du gleich die Frage einem Katalog zuordnen willst -->
+        <!--
+        <input type="hidden" name="fragenkatalogId" th:value="...">
+        -->
+
         <div class="controls">
             <button type="submit" class="save-btn">Speichern</button>
-            <button type="button" class="cancel-btn" th:onclick="|window.location.href='@{/meine_fragen}'|">Abbrechen
+            <button type="button" class="cancel-btn"
+                    th:onclick="|window.location.href='@{/meine_fragen}'|">
+                Abbrechen
             </button>
         </div>
     </form>
 </div>
 </body>
 </html>
+

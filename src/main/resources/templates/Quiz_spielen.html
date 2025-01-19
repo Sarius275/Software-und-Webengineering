@@ -1,13 +1,14 @@
-<!--Alder-->
+<!-- Alder -->
+
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="utf-8">
-    <meta name="generator" content="GitLab Pages">
-    <title>Quiz</title>
+    <meta charset="UTF-8"/>
+    <title>Quiz spielen</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
 <div class="navbar">
     <div class="logo"><a th:href="@{/}">Quizzer</a></div>
     <div class="menu">
@@ -15,49 +16,30 @@
         <a th:href="@{/meine_fragen}">Meine Fragen</a>
         <a th:href="@{/login}">Login</a>
     </div>
-    <div class="menu-icon">
-        ☰
-        <div class="menu-icon-content">
-            <a th:href="@{/profil_ansicht}">Mein Profil</a>
-            <a th:href="@{/statistik}">Statistiken</a>
-        </div>
-    </div>
 </div>
 
-<main class="container">
-    <!-- Fortschrittsanzeige -->
-    <div style="display: flex; justify-content: flex-end; margin: 10px 0;">
-        <div style="border: 1px solid black; padding: 5px 10px; text-align: center;">
-            <span th:text="${currentQuestionIndex + 1}"></span> /
-            <span th:text="${totalQuestions}"></span>
-        </div>
+<h1>Quiz spielen</h1>
+
+<!-- Meldung: wer ist dran (nur relevant für Multiplayer) -->
+<p th:if="${player != null}" th:text="${player}"></p>
+
+<!-- Anzeige der aktuellen Frage -->
+<p th:text="${question}">Frage??</p>
+
+<form th:action="@{/quiz_beantworten}" method="post">
+    <!-- Optional: Falls du eine quizId brauchst:
+         <input type="hidden" name="quizId" th:value="${quizId}"/>
+    -->
+    <div th:each="ans : ${answers}">
+        <label>
+            <input type="radio" name="answer" th:value="${ans}" required/>
+            <span th:text="${ans}">Antwort</span>
+        </label>
+        <br/>
     </div>
 
-    <!-- Spieleranzeige (für Multiplayer) -->
-    <div th:if="${spielmodus == 'Multiplayer'}" style="margin-bottom: 20px; font-weight: bold; text-align: center;">
-        <span th:text="${player}"></span> ist dran!
-    </div>
+    <button type="submit">Antwort abschicken</button>
+</form>
 
-    <!-- Frage -->
-    <div style="margin-bottom: 20px;">
-        <label for="question-input" class="textarea-label" style="display: block; margin-bottom: 5px;">Frage:</label>
-        <textarea id="question-input" th:text="${question}" class="question-input"
-                  style="width: 100%; height: 80px; font-size: 18px; padding: 10px; border: 1px solid black; box-sizing: border-box;"
-                  readonly></textarea>
-    </div>
-
-    <!-- Antworten -->
-    <form action="/quiz_beantworten" method="post">
-        <div class="answers" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <input type="hidden" name="spielmodus" th:value="${spielmodus}">
-            <input type="hidden" name="questionIndex" th:value="${currentQuestionIndex}">
-
-            <button type="submit" th:each="answer : ${answers}"
-                    name="answer" th:value="${answer}"
-                    class="answer-box" th:text="${answer}">
-            </button>
-        </div>
-    </form>
-</main>
 </body>
 </html>

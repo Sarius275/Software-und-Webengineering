@@ -1,4 +1,4 @@
-//Simon
+//Simon, Omar
 package quizzer.controller;
 
 import jakarta.servlet.http.HttpSession;
@@ -20,17 +20,15 @@ public class Quiz_SpielendeController {
 
     @GetMapping("/quiz_spielende")
     public String quizSpielende(Model model, HttpSession session) {
-        // Punktestände und Ergebnisse aus der Session abrufen
+        // Punktestände und Ergebnisse aus Session
         int player1Score = quizService.getPlayer1Score(session);
-        int player2Score = quizService.getPlayer2Score(session); // Nur für Multiplayer relevant
+        int player2Score = quizService.getPlayer2Score(session);
         String spielmodus = quizService.getSpielmodus(session);
 
-        // Daten für das Template verfügbar machen
         model.addAttribute("player1Score", player1Score);
         model.addAttribute("player2Score", player2Score);
         model.addAttribute("spielmodus", spielmodus);
 
-        // Passende View (HTML-Template) zurückgeben
         return "Quiz_Spielende";
     }
 }

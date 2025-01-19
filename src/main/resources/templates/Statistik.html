@@ -34,22 +34,22 @@
     <div th:if="${statistiken != null}">
         <table>
             <thead>
-                <tr>
-                    <th>Quiz</th>
-                    <th>Punkte</th>
-                    <th>Beantwortete Fragen</th>
-                    <th>Korrekte Antworten</th>
-                    <th>Spielzeit</th>
-                </tr>
+            <tr>
+                <th>Quiz</th>
+                <th>Punkte</th>
+                <th>Beantwortete Fragen</th>
+                <th>Korrekte Antworten</th>
+                <th>Spielzeit</th>
+            </tr>
             </thead>
             <tbody>
-                <tr th:each="statistik : ${statistiken}">
-                    <td th:text="${statistik.quiz.name}"></td>
-                    <td th:text="${statistik.punkte}"></td>
-                    <td th:text="${statistik.beantworteteFragen}"></td>
-                    <td th:text="${statistik.korrekteAntworten}"></td>
-                    <td th:text="${statistik.spielzeit}"></td>
-                </tr>
+            <tr th:each="statistik : ${statistiken}">
+                <td th:text="${statistik.quiz.name}"></td>
+                <td th:text="${statistik.punkte}"></td>
+                <td th:text="${statistik.beantworteteFragen}"></td>
+                <td th:text="${statistik.korrekteAntworten}"></td>
+                <td th:text="${statistik.spielzeit}"></td>
+            </tr>
             </tbody>
         </table>
     </div>

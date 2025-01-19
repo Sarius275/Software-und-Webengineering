@@ -1,15 +1,23 @@
-//Simon
+// Erik
 package quizzer.service;
 
-import quizzer.model.Benutzer;
-import quizzer.model.Quiz;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import quizzer.model.Statistik;
+import quizzer.repository.StatistikRepository;
 
 import java.util.List;
 
-public interface StatistikService {
+@Service
+public class StatistikService {
 
-    Statistik saveStatistik(Statistik statistik);
+    @Autowired
+    private StatistikRepository statistikRepository;
 
-    List<Statistik> getStatistikenByBenutzerId(long benutzerId);
+    public Statistik saveStatistik(Statistik statistik) {return statistikRepository.save(statistik);
+    }
+
+    public List<Statistik> getStatistikenByBenutzerId(long benutzerId) {
+        return statistikRepository.findByBenutzerId(benutzerId);
+    }
 }
